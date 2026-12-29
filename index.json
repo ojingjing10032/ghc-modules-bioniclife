@@ -58,6 +58,18 @@
       },
       "versions": [
         {
+          "version": "4.18.26",
+          "publishTimestamp": 1798563553,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ojingjing10032/ghc-modules-bioniclife.git",
+            "commit": "56fa1f8577756fff17b2cd950ec4cd8c27eec2a2"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
+        {
           "version": "4.18.23",
           "publishTimestamp": 1798540468,
           "source": {
