@@ -9,6 +9,7 @@
 - 安装：在 DSH 插件页启用「自定义插件索引」后，到「发现 → 添加索引源」粘贴 `git+https://github.com/ojingjing10032/ghc-modules-bioniclife.git`（或直接 JSON 地址 `https://raw.githubusercontent.com/ojingjing10032/ghc-modules-bioniclife/main/index.json`），搜索「人生插件」安装；npm 发布后也可直接 `dsh plugin --profile desktop add ghc-modules-bioniclife`
 - 本插件需要配合 GHC Bionic Life 云端服务（ghclife.cn）使用；接入聊天平台还需另装对应器官（例如 QQ 适配器）；云端服务与器官不随本仓库开源
 - 源码仓库：<https://github.com/ojingjing10032/ghc-modules-bioniclife>（仅插件本体，MIT 许可）
+- 关键词：DeepSeek Harness 插件 / DSH plugin / AI 陪伴 / 长期记忆 / 虚拟生命 / 多条鱼 / QQ 机器人 / MCP / 养成 / 编年史
 
 详细接入与使用说明见 [USAGE.md](USAGE.md)（安装、云端接入、设置页规则、桥接协议、FAQ）。本 README 面向开发者，说明职责边界、解耦约定、协议与打包。
 

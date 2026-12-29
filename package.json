@@ -20,13 +20,22 @@
     "url": "git+https://github.com/ojingjing10032/ghc-modules-bioniclife.git"
   },
   "keywords": [
-    "dsh",
     "dsh-plugin",
+    "dsh",
     "deepseek-harness",
     "ai-companion",
-    "life",
+    "ai-persona",
+    "ai-agent",
+    "virtual-pet",
+    "chatbot",
+    "long-term-memory",
     "memory",
-    "bionic"
+    "roleplay",
+    "qq-bot",
+    "mcp",
+    "life-simulation",
+    "llm",
+    "self-hosted"
   ],
   "engines": {
     "node": ">=24",
