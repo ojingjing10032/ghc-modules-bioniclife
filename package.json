@@ -15,6 +15,10 @@
   "author": "Guan",
   "license": "MIT",
   "homepage": "https://www.ghclife.cn",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ojingjing10032/ghc-modules-bioniclife.git"
+  },
   "keywords": [
     "dsh",
     "dsh-plugin",
