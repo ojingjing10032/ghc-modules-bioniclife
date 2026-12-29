@@ -39,11 +39,21 @@
         "category": "companion",
         "keywords": [
           "dsh-plugin",
+          "dsh",
           "deepseek-harness",
           "ai-companion",
-          "life",
+          "ai-persona",
+          "ai-agent",
+          "virtual-pet",
+          "chatbot",
+          "long-term-memory",
           "memory",
-          "bionic"
+          "roleplay",
+          "qq-bot",
+          "mcp",
+          "life-simulation",
+          "llm",
+          "self-hosted"
         ]
       },
       "versions": [
@@ -53,7 +63,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/ojingjing10032/ghc-modules-bioniclife.git",
-            "commit": "2437ec2c9fdafe2e3d12cc70762f848d44dc6ec7"
+            "commit": "c70feb5990412947ccce0f27634ee8a6f1af9f08"
           },
           "engines": {
             "dsh": "^0.4.0-rc.1"
