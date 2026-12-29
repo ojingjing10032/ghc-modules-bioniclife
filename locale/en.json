@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "GHC Bionic Life",
+    "description": "Connects DeepSeek Harness to the GHC Bionic Life cloud service. Log in with a cloud account to attach one or more fish personas, each with its own memory, bonds, chronicle and room sessions. Drives room conversations through DSH, injects unread room context, syncs life data with Git, and adds life-data tools plus a built-in management panel. Requires a GHC Bionic Life cloud account (ghclife.cn); chat platforms need a separately installed organ adapter such as the QQ adapter. The bundled local core service listens on ports 6196, 6197 and 7300 and stores login credentials and synced data under ~/.dsh/ghc-modules-bioniclife.",
+    "detail": "docs/DETAIL.md"
+  }
+}

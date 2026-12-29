@@ -1,0 +1,28 @@
+{
+  "id": "bionic-life",
+  "name": "ghc-modules-bioniclife-life-data",
+  "version": "5.0.0",
+  "category": "skill",
+  "role": "人生数据服务核心：person/world/bonds/media/runtime；房间见 life-data-rooms",
+  "license": "本项目",
+  "status": "installed",
+  "hosts": ["standalone", "dsh"],
+  "install": {
+    "method": "copy",
+    "source": "skills/life-data"
+  },
+  "health": {
+    "type": "http",
+    "value": "http://127.0.0.1:7300/health"
+  },
+  "runtime": {
+    "type": "port",
+    "value": 7300
+  },
+  "source": "skills/life-data",
+  "data": {
+    "inModules": false,
+    "root": "%GHC_BIONIC_PERSON%/Persons/<id>"
+  },
+  "notes": "业务 runtime 是云端一体服务 GhcBionicPerson（GhcBionicServer-QT；本机经插件反代 7300 访问）；MCP 入口按后端分两个功能服务（mcp/life-data、mcp/life-media），全部 HTTP 转发；发送用当前宿主已安装器官提供的发送工具（本插件不绑定平台）。"
+}

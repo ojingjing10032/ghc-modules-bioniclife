@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "人生插件（GHC Bionic Life）",
+    "description": "把 DeepSeek Harness 接入 GHC Bionic Life（鱼上云）云端人生服务：用云端账号登录后接入一条或多条鱼，每条鱼拥有独立记忆、羁绊、编年史和房间会话；由 DSH 驱动房间对话、自动注入未读上下文、Git 自动同步人生数据，并提供人生数据工具与统一管理面板。需要 GHC Bionic Life 云端账号（ghclife.cn）；接入聊天平台需另装对应器官（如 QQ 适配器）。插件内置的本地公共核心服务会占用 6196、6197、7300 端口，并把登录凭据与同步数据保存在 ~/.dsh/ghc-modules-bioniclife。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

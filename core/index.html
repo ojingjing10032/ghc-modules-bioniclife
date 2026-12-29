@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生命服务 · 身体管理</title>
+<style>
+html,body{margin:0;padding:0;background:transparent;width:100%}
+body{overflow-x:hidden}
+.ghcb{--t1:var(--dsw-alias-label-primary,#1f2328);--t2:var(--dsw-alias-label-secondary,#59636e);--t3:var(--dsw-alias-label-tertiary,#8b949e);
+--b1:var(--dsw-alias-bg-layer-1,#fff);--b2:var(--dsw-alias-bg-layer-2,#f6f8fa);--bd:var(--dsw-alias-border-l2,#e4e9ef);
+--brand:var(--dsw-alias-brand-primary,#4d6bfe);--brand-soft:color-mix(in srgb,var(--brand) 9%,transparent);--accent:#4d6bfe;
+--ok:var(--dsw-alias-state-success-primary,#1a7f37);--bad:var(--dsw-alias-state-danger,#d1242f);
+--r-lg:16px;--r-md:12px;--r-sm:10px;
+color:var(--t1);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.55;
+display:flex;flex-direction:column;gap:14px;width:100%;max-width:none;margin:0;padding:18px clamp(14px,2.4vw,32px) 32px;box-sizing:border-box;min-height:100vh}
+@media (prefers-color-scheme:dark){.ghcb{--t1:#e6e8eb;--t2:#a9b1bb;--t3:#7d8590;--b1:#1f2328;--b2:#262c36;--bd:#3a424d;--brand:#7d9bff;--brand-soft:rgba(77,107,254,.16);--accent:#6d8bff;--ok:#5fd38d;--bad:#ff7b72}}
+.ghcb *{box-sizing:border-box}
+.ghcb h2{margin:0;font-size:20px;font-weight:650;letter-spacing:.2px}
+.ghcb h3{margin:0;font-size:15.5px;font-weight:600}
+.ghcb .ghcb-sub{margin:2px 0 0;color:var(--t2);font-size:13px}
+.ghcb .ghcb-card{background:var(--b1);border:1px solid var(--bd);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 20px rgba(15,23,42,.04)}
+.ghcb .ghcb-card-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ghcb .ghcb-card-h span{color:var(--t3);font-size:12px}
+.ghcb .ghcb-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ghcb .ghcb-stat{background:var(--b1);border:1px solid var(--bd);border-radius:var(--r-lg);padding:12px 14px;display:flex;flex-direction:column;gap:2px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.ghcb .ghcb-stat .ghcb-num{font-size:22px;font-weight:650;line-height:1.2}
+.ghcb .ghcb-stat .ghcb-lab{font-size:12px;color:var(--t2)}
+.ghcb .ghcb-thead{display:grid;grid-template-columns:26px 44px minmax(110px,1fr) 96px 64px 30px;gap:8px;align-items:center;padding:0 12px 6px;font-size:11px;color:var(--t3);border-bottom:1px solid var(--bd)}
+.ghcb .ghcb-tbody{display:flex;flex-direction:column;gap:0}
+.ghcb .ghcb-trow{display:grid;grid-template-columns:26px 44px minmax(110px,1fr) 96px 64px 30px;gap:8px;align-items:center;padding:8px 12px;background:none;border-top:1px solid color-mix(in srgb,var(--bd) 65%,transparent);transition:background .15s;min-width:0}
+.ghcb .ghcb-trow:first-child{border-top:0}
+.ghcb .ghcb-trow:hover{background:color-mix(in srgb,var(--brand) 5%,transparent)}
+.ghcb .ghcb-idx{width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}
+.ghcb .ghcb-flag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--t2);white-space:nowrap}
+.ghcb input[type=text],.ghcb input[type=number],.ghcb input[type=password],.ghcb select{border:1px solid var(--bd);border-radius:var(--r-sm);padding:5px 9px;font-size:12.5px;background:var(--b1);color:var(--t1);min-width:0;max-width:100%;height:32px;line-height:1.4}
+.ghcb input:focus,.ghcb select:focus{outline:2px solid color-mix(in srgb,var(--accent) 25%,transparent);border-color:var(--accent)}
+.ghcb input[type=number]::-webkit-inner-spin-button,.ghcb input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ghcb textarea{width:100%;resize:vertical;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font:inherit;background:var(--b1);color:var(--t1)}
+.ghcb .ghcb-check{display:inline-flex!important;align-items:center;gap:8px;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--t2);font-size:12.5px;line-height:1.4;white-space:nowrap;cursor:pointer;box-shadow:none!important}
+.ghcb .ghcb-check:hover{color:var(--t1)!important;border:0!important}
+.ghcb .ghcb-cb-box{width:18px;height:18px;flex:0 0 18px;border-radius:5px;border:1.5px solid var(--bd);background:var(--b2);display:inline-flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
+.ghcb .ghcb-check.ghcb-on .ghcb-cb-box{background:var(--accent);border-color:var(--accent)}
+.ghcb .ghcb-cb-box::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0;box-sizing:border-box}
+.ghcb .ghcb-check.ghcb-on .ghcb-cb-box::after{opacity:1}
+.ghcb .ghcb-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ghcb button{appearance:none;border:1px solid var(--bd);background:var(--b1);border-radius:999px;padding:5px 14px;font-size:12.5px;cursor:pointer;color:var(--t1);white-space:nowrap;transition:border-color .15s,color .15s,background .15s;box-sizing:border-box;line-height:1.45;min-height:0;min-width:0}
+.ghcb button:hover{border-color:var(--brand);color:var(--brand)}
+.ghcb button.ghcb-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.ghcb button.ghcb-primary:hover{filter:brightness(1.07);color:#fff}
+.ghcb button.ghcb-danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 32%,transparent);background:none}
+.ghcb button.ghcb-danger:hover{background:color-mix(in srgb,var(--bad) 7%,transparent)}
+.ghcb button:disabled{opacity:.5;cursor:default}
+.ghcb .ghcb-retry{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--t2);flex-wrap:wrap}
+.ghcb .ghcb-retry input{width:88px;height:32px}
+.ghcb .ghcb-trow select{width:100%;padding:5px 6px;font-size:12px;height:30px}
+.ghcb .ghcb-trow input[type=number]{width:100%;padding:4px 2px;text-align:center;height:30px;font-size:12px}
+.ghcb .ghcb-rebuild-field{display:block;min-width:0}
+.ghcb .ghcb-rebuild-label{display:none}
+.ghcb .ghcb-del{width:26px;height:26px;border-radius:50%;padding:0;display:grid;place-items:center;font-size:15px;line-height:1;color:var(--t3);border:1px solid transparent;background:none;margin-left:auto}
+.ghcb .ghcb-del:hover{color:#fff;background:var(--bad);border-color:var(--bad)}
+.ghcb .ghcb-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ghcb .ghcb-work{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ghcb .ghcb-work input[type=text],.ghcb .ghcb-work input[type=password]{flex:1 1 220px}
+.ghcb .ghcb-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--b2);border:1px solid var(--bd);flex-wrap:wrap}
+.ghcb .ghcb-seg button{border:0;background:none;border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--t2)}
+.ghcb .ghcb-seg button.ghcb-on{background:var(--b1);color:var(--brand);font-weight:600;box-shadow:0 1px 3px rgba(15,23,42,.10)}
+.ghcb .ghcb-search{flex:1 1 180px;min-width:0;display:flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:999px;padding:4px 12px;background:var(--b1)}
+.ghcb .ghcb-search input{border:0;padding:0;flex:1;background:none;outline:none;font-size:12.5px;color:var(--t1);min-width:0;height:24px}
+.ghcb .ghcb-mag{flex:none;width:11px;height:11px;border:1.6px solid var(--t3);border-radius:50%;position:relative;opacity:.7}
+.ghcb .ghcb-mag::after{content:"";position:absolute;width:1.6px;height:5px;background:var(--t3);transform:rotate(-45deg);bottom:-4px;right:-1px}
+.ghcb .ghcb-room-list{display:flex;flex-direction:column}
+.ghcb .ghcb-room{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 2px;border-bottom:1px solid color-mix(in srgb,var(--bd) 60%,transparent)}
+.ghcb .ghcb-room:last-child{border-bottom:none}
+.ghcb .ghcb-ava{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--brand);background:var(--brand-soft)}
+.ghcb .ghcb-ava.ghcb-g{color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.ghcb .ghcb-who{flex:1 1 170px;min-width:0}
+.ghcb .ghcb-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px;font-weight:500}
+.ghcb .ghcb-id{color:var(--t3);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ghcb .ghcb-badge{display:inline-flex;align-items:center;padding:0 9px;border-radius:999px;font-size:11px;line-height:19px;background:var(--b2);border:1px solid var(--bd);color:var(--t2);white-space:nowrap}
+.ghcb .ghcb-badge.ghcb-g{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.ghcb .ghcb-badge.ghcb-off{color:var(--t3);text-decoration:line-through}
+.ghcb .ghcb-badge.ghcb-l{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 32%,transparent);background:var(--brand-soft)}
+.ghcb .ghcb-room .ghcb-room-tier{flex:1 1 220px;max-width:340px}
+.ghcb .ghcb-hint{font-size:11.5px;color:var(--t3);line-height:1.7}
+.ghcb .ghcb-preset-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ghcb .ghcb-preset-field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--t2)}
+.ghcb .ghcb-err{color:var(--bad);font-size:12.5px;overflow-wrap:anywhere}
+.ghcb .ghcb-empty{color:var(--t3);font-size:12.5px;padding:10px 0;text-align:center}
+.ghcb .ghcb-tabs{display:flex;gap:4px;padding:4px;background:var(--b1);border:1px solid var(--bd);border-radius:999px;position:sticky;top:10px;z-index:30;overflow-x:auto;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.ghcb .ghcb-tabs button{border:0;background:none;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:550;color:var(--t2);white-space:nowrap}
+.ghcb .ghcb-tabs button:hover{color:var(--t1)}
+.ghcb .ghcb-tabs button.ghcb-on{background:var(--accent);color:#fff;box-shadow:0 1px 3px rgba(15,23,42,.18)}
+.ghcb .ghcb-tabs button.ghcb-on:hover{color:#fff}
+.ghcb .ghcb-tabdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-left:6px;vertical-align:1px}
+.ghcb .ghcb-tabdot.ghcb-off{background:#c2c8d0}
+.ghcb .ghcb-pane{display:none;flex-direction:column;gap:14px}
+.ghcb .ghcb-pane.ghcb-on{display:flex}
+.ghcb .ghcb-console-banner{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:var(--r-lg);background:linear-gradient(135deg,var(--accent),#6d8bff);color:#fff;text-decoration:none;box-shadow:0 8px 20px rgba(77,107,254,.28)}
+.ghcb .ghcb-console-banner:hover{filter:brightness(1.06);text-decoration:none;color:#fff}
+.ghcb .ghcb-console-kicker{font-size:12px;opacity:.85;letter-spacing:.4px}
+.ghcb .ghcb-console-url{font-size:17px;font-weight:700;word-break:break-all}
+.ghcb .ghcb-open-card{border-color:color-mix(in srgb,var(--brand) 35%,var(--bd));background:linear-gradient(180deg,var(--brand-soft),var(--b1) 46%)}
+.ghcb .ghcb-toast{position:fixed;right:18px;bottom:18px;z-index:99;max-width:420px;padding:10px 14px;border-radius:12px;background:var(--b1);border:1px solid var(--bd);box-shadow:0 8px 24px rgba(15,23,42,.16);font-size:12.5px;display:none}
+.ghcb .ghcb-toast.ghcb-ok{color:var(--ok)}
+.ghcb .ghcb-toast.ghcb-bad{color:var(--bad)}
+@media (max-width:560px){.ghcb .ghcb-preset-row{grid-template-columns:1fr}}
+@media (max-width:720px){
+.ghcb{width:100%;padding:12px 10px 24px;gap:10px}
+.ghcb h2{font-size:18px}
+.ghcb .ghcb-sub{font-size:12px;line-height:1.6}
+.ghcb .ghcb-card{padding:12px;border-radius:14px;gap:10px}
+.ghcb .ghcb-card-h{align-items:flex-start}
+.ghcb .ghcb-card-h span{font-size:11.5px}
+.ghcb .ghcb-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ghcb .ghcb-stat{padding:10px 12px;border-radius:14px}
+.ghcb .ghcb-stat .ghcb-num{font-size:20px}
+.ghcb .ghcb-tabs{gap:2px;padding:3px;top:4px;border-radius:14px;box-shadow:0 1px 6px rgba(15,23,42,.06)}
+.ghcb .ghcb-tabs button{padding:6px 11px;font-size:12.5px}
+.ghcb .ghcb-pane{gap:10px}
+.ghcb .ghcb-work{gap:6px}
+.ghcb .ghcb-work input[type=text],.ghcb .ghcb-work input[type=password],.ghcb .ghcb-work select{flex:1 1 100%;width:100%}
+.ghcb .ghcb-work button{flex:1 1 auto}
+.ghcb .ghcb-tools{gap:6px}
+.ghcb .ghcb-tools button{flex:1 1 auto}
+.ghcb .ghcb-thead{display:none}
+.ghcb .ghcb-tbody{gap:8px}
+.ghcb button{min-height:34px}
+.ghcb .ghcb-check{min-height:0}
+.ghcb .ghcb-tabs button{min-height:32px}
+.ghcb input[type=text],.ghcb input[type=password],.ghcb select{height:36px}
+.ghcb .ghcb-trow{display:grid;grid-template-columns:26px minmax(0,1fr) 30px;grid-template-areas:"idx model del" "flag effort effort" "rebuild rebuild rebuild";gap:8px 6px;align-items:center;padding:10px;border:1px solid var(--bd);border-radius:12px;margin-top:0;background:var(--b2)}
+.ghcb .ghcb-trow:first-child{margin-top:0}
+.ghcb .ghcb-trow .ghcb-idx{grid-area:idx}
+.ghcb .ghcb-trow .ghcb-flag{grid-area:flag;justify-content:center;font-size:12px}
+.ghcb .ghcb-trow .ghcb-model-pick{grid-area:model}
+.ghcb .ghcb-trow .ghcb-model-effort{grid-area:effort}
+.ghcb .ghcb-trow .ghcb-rebuild-field{grid-area:rebuild;display:flex;align-items:center;gap:8px;min-width:0}
+.ghcb .ghcb-trow .ghcb-rebuild-label{display:inline;flex:none;font-size:12px;color:var(--t2);white-space:nowrap}
+.ghcb .ghcb-trow .ghcb-model-rebuild{width:100%;flex:1 1 auto;min-width:0}
+.ghcb .ghcb-trow .ghcb-del{grid-area:del;margin-left:0;width:30px;height:30px;min-height:0}
+.ghcb .ghcb-trow select,.ghcb .ghcb-trow input[type=number]{height:34px;font-size:12.5px}
+.ghcb .ghcb-room{gap:7px 10px;padding:9px 0}
+.ghcb .ghcb-room .ghcb-who{flex:1 1 calc(100% - 48px)}
+.ghcb .ghcb-room .ghcb-room-tier{flex:1 1 100%;max-width:none;width:100%}
+.ghcb .ghcb-room .ghcb-badge{font-size:10.5px}
+.ghcb .ghcb-room button{font-size:12px;padding:5px 11px}
+.ghcb .ghcb-preset-row{grid-template-columns:1fr}
+.ghcb .ghcb-console-banner{padding:12px 14px;border-radius:14px}
+.ghcb .ghcb-console-url{font-size:15px}
+.ghcb .ghcb-toast{left:10px;right:10px;bottom:10px;max-width:none}
+.ghcb .ghcb-search{flex:1 1 100%}
+.ghcb .ghcb-seg{overflow-x:auto;flex-wrap:nowrap;max-width:100%}
+.ghcb .ghcb-seg button{white-space:nowrap}
+.ghcb .ghcb-hint{font-size:11px}
+.ghcb .ghcb-retry{font-size:12px}
+.ghcb .ghcb-tools .ghcb-retry{flex:1 1 100%}
+}
+@media (max-width:380px){
+.ghcb{padding:10px 8px 22px}
+.ghcb .ghcb-tabs button{padding:6px 9px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div id="app" class="ghcb">
+  <div id="ghcb-root"></div>
+  <div id="ghcb-toast" class="ghcb-toast" role="status" aria-live="polite"></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  const API = '/api/ghc-life-admin';
+  const KEY_SEP = '|';
+  const root = document.getElementById('ghcb-root');
+  const toastEl = document.getElementById('ghcb-toast');
+  const initialTab = ['cloud', 'rooms', 'model', 'local', 'guard'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'cloud';
+  const state = {
+    tab: initialTab,
+    model: { chain: [], chatRetry: null },
+    modelRows: [],
+    chatRetry: '',
+    catalog: [],
+    catalogSupported: false,
+    rooms: [],
+    roomsLoading: true,
+    roomsError: '',
+    roomFilter: 'all',
+    roomQuery: '',
+    roomPreset: { agent: '', permission: '' },
+    presetSupported: false,
+    presetCatalog: { agent: [], permission: { options: [], defaultPreset: '' } },
+    work: { workDir: '', defaultDir: '', exists: false, sizeBytes: 0 },
+    workPath: '',
+    album: { albumDir: '', defaultDir: '', exists: false, engine: { ok: false } },
+    albumPath: '',
+    chronicleMedia: { mediaDir: '', defaultDir: '', exists: false, sizeBytes: 0, fileCount: 0, cleanup: null, lastCleanup: null },
+    mediaPath: '',
+    autoCleanup: true,
+    maxMb: 1024,
+    antiba: { enabled: true, phrases: [] },
+    antibaEnabled: true,
+    antibaText: '',
+    cloud: { loggedIn: false, username: '', baseUrl: '', defaultBaseUrl: '', selectedFishUuid: '', fishes: [], proxy: {}, error: '' },
+    cloudBase: '',
+    cloudUser: '',
+    cloudPass: '',
+    organizer: { schedule: '', options: [] },
+    localName: '主人',
+    localText: '在吗',
+    localBusy: false,
+    organizeBusy: false,
+    clearArmed: false,
+    busy: '',
+  };
+  let toastTimer = 0;
+  let clearArmedTimer = 0;
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+    });
+  }
+  function errText(error) {
+    return String((error && error.message) || error || '');
+  }
+  function keyOf(provider, model) {
+    return encodeURIComponent(String(provider || '')) + KEY_SEP + encodeURIComponent(String(model || ''));
+  }
+  function parseKey(value) {
+    const text = String(value || '');
+    const at = text.indexOf(KEY_SEP);
+    if (at < 0) return ['', ''];
+    return [decodeURIComponent(text.slice(0, at)), decodeURIComponent(text.slice(at + 1))];
+  }
+  function labelOf(provider, model) {
+    return String(provider || '') + ' / ' + String(model || '');
+  }
+  function currentFishUuid() {
+    const fishes = Array.isArray(state.cloud.fishes) ? state.cloud.fishes : [];
+    return String(state.cloud.selectedFishUuid || (fishes[0] && fishes[0].uuid) || '');
+  }
+  function currentFish() {
+    const selected = currentFishUuid();
+    return (Array.isArray(state.cloud.fishes) ? state.cloud.fishes : []).find(function (fish) { return fish.uuid === selected; }) || null;
+  }
+  function toast(text, bad) {
+    if (toastEl) {
+      toastEl.textContent = String(text || '');
+      toastEl.className = 'ghcb-toast ' + (bad ? 'ghcb-bad' : 'ghcb-ok');
+      toastEl.style.display = 'block';
+    }
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      if (toastEl) toastEl.style.display = 'none';
+    }, bad ? 6000 : 2500);
+  }
+  async function apiGet(view, fishId) {
+    let url = API + '?view=' + encodeURIComponent(view);
+    if (fishId) url += '&fish=' + encodeURIComponent(fishId);
+    const response = await fetch(url, { headers: { 'cache-control': 'no-store' } });
+    const data = await response.json();
+    if (!response.ok || data.ok === false) throw new Error((data && data.error) || ('HTTP ' + response.status));
+    return data;
+  }
+  async function apiPost(body) {
+    const response = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await response.json();
+    if (!response.ok || data.ok === false) throw new Error((data && data.error) || ('HTTP ' + response.status));
+    return data;
+  }
+  function formatBytes(bytes) {
+    const value = Number(bytes) || 0;
+    if (value >= 1024 * 1024 * 1024) return (value / (1024 * 1024 * 1024)).toFixed(1) + ' GB';
+    if (value >= 1024 * 1024) return (value / (1024 * 1024)).toFixed(1) + ' MB';
+    if (value >= 1024) return (value / 1024).toFixed(1) + ' KB';
+    return value + ' B';
+  }
+  function isLocalRoom(room) {
+    return String((room && room.id) || '').startsWith('local:');
+  }
+  function roomKindLabel(kind) {
+    const text = String(kind || '').trim();
+    return text.includes(' ') ? text.slice(text.indexOf(' ') + 1) : text;
+  }
+  function roomKindOf(room) {
+    return String(room.kind || room.channelKind || '未知');
+  }
+  function catalogItem(row) {
+    const key = keyOf(row.provider, row.model);
+    return state.catalog.find(function (item) { return keyOf(item.provider, item.model) === key; }) || null;
+  }
+  function modelDisplay(row) {
+    const item = catalogItem(row);
+    if (item) return item.modelName || item.model || '';
+    if (row.provider || row.model) return labelOf(row.provider, row.model);
+    return '';
+  }
+  function modelOptionsHtml(row) {
+    const currentKey = keyOf(row.provider, row.model);
+    const found = !!catalogItem(row);
+    let html = '';
+    if (!found) {
+      const currentLabel = (row.provider || row.model) ? '当前：' + labelOf(row.provider, row.model) + (state.catalogSupported ? '（不在当前目录）' : '') : '（请选择一个模型）';
+      html += '<option value="' + esc(currentKey) + '" selected>' + esc(currentLabel) + '</option>';
+    }
+    const byProvider = new Map();
+    for (const item of state.catalog) {
+      if (!byProvider.has(item.provider)) byProvider.set(item.provider, { title: item.providerName || item.provider, items: [] });
+      byProvider.get(item.provider).items.push(item);
+    }
+    for (const group of byProvider.values()) {
+      html += '<optgroup label="' + esc(group.title) + '">';
+      for (const item of group.items) {
+        const key = keyOf(item.provider, item.model);
+        const label = (item.modelName || item.model) + (item.badge ? ' · ' + item.badge : '');
+        html += '<option value="' + esc(key) + '"' + (key === currentKey ? ' selected' : '') + '>' + esc(label) + '</option>';
+      }
+      html += '</optgroup>';
+    }
+    return html;
+  }
+  function effortOptionsHtml(row) {
+    const item = catalogItem(row);
+    const efforts = item && Array.isArray(item.efforts) ? item.efforts : [];
+    const ids = efforts.map(function (effort) { return effort.id; });
+    const list = [{ value: '', label: '默认' }];
+    if (row.reasoningEffort && !ids.includes(row.reasoningEffort)) list.push({ value: row.reasoningEffort, label: row.reasoningEffort + '（当前）' });
+    for (const effort of efforts) list.push({ value: effort.id, label: effort.name || effort.id });
+    return list.map(function (entry) {
+      return '<option value="' + esc(entry.value) + '"' + (String(row.reasoningEffort || '') === entry.value ? ' selected' : '') + '>' + esc(entry.label) + '</option>';
+    }).join('');
+  }
+  function rowLabelOf(row, index) {
+    return '档 ' + (index + 1) + ' · ' + labelOf(row.provider, row.model) + (row.enabled === false ? '（停用）' : '');
+  }
+  function visibleRooms() {
+    const filter = state.roomFilter;
+    const query = String(state.roomQuery || '').toLowerCase();
+    return state.rooms.filter(function (room) {
+      if (filter.startsWith('kind:') && roomKindOf(room) !== filter.slice(5)) return false;
+      if (filter === 'disabled' && room.enabled) return false;
+      if (query) {
+        const name = String(room.displayName || '').toLowerCase();
+        const id = String(room.id || '').toLowerCase();
+        if (!name.includes(query) && !id.includes(query)) return false;
+      }
+      return true;
+    });
+  }
+  function roomRowsHtml() {
+    const visible = visibleRooms();
+    if (!visible.length) {
+      return '<div class="ghcb-empty">' + (state.roomsLoading ? '' : '一体服务没有返回房间（云端服务是否在运行？）') + '</div>';
+    }
+    const chain = Array.isArray(state.model.chain) ? state.model.chain : [];
+    return visible.map(function (room) {
+      const modelRow = Math.max(1, Number(room.modelRow) || 1);
+      const tierIndex = chain.length ? Math.min(modelRow, chain.length) - 1 : -1;
+      let tierOptions = '';
+      if (chain.length) {
+        tierOptions = chain.map(function (row, index) {
+          return '<option value="' + (index + 1) + '"' + (index === tierIndex ? ' selected' : '') + '>' + esc(rowLabelOf(row, index)) + '</option>';
+        }).join('');
+      } else {
+        tierOptions = '<option value="' + modelRow + '">档 ' + modelRow + '</option>';
+      }
+      const kind = roomKindLabel(room.kind) || room.channelKind || '通道';
+      const badgeClass = 'ghcb-badge' + (isLocalRoom(room) ? ' ghcb-l' : '') + (room.enabled ? '' : ' ghcb-off');
+      return '<div class="ghcb-room" data-room-id="' + esc(room.id) + '">' +
+        '<span class="ghcb-ava">' + esc(String(room.displayName || '?').slice(0, 1)) + '</span>' +
+        '<div class="ghcb-who"><div class="ghcb-nm">' + esc(room.displayName) + '</div><div class="ghcb-id">' + esc(room.id) + '</div></div>' +
+        '<span class="' + badgeClass + '">' + esc(kind) + '</span>' +
+        '<select class="ghcb-room-tier" data-change="room-model" data-room-id="' + esc(room.id) + '">' + tierOptions + '</select>' +
+        '</div>';
+    }).join('');
+  }
+  function roomCountText() {
+    return state.roomsLoading ? '读取中…' : (visibleRooms().length + ' / ' + state.rooms.length + ' 个房间');
+  }
+  function renderTabs() {
+    const tabs = [['cloud', '接入'], ['rooms', '房间'], ['model', '模型'], ['local', '本机'], ['guard', '拦截']];
+    return '<nav class="ghcb-tabs">' + tabs.map(function (pair) {
+      const id = pair[0];
+      const dot = id === 'cloud' ? '<span class="ghcb-tabdot' + (state.cloud.loggedIn ? '' : ' ghcb-off') + '"></span>' : '';
+      return '<button type="button" class="' + (state.tab === id ? 'ghcb-on' : '') + '" data-action="tab" data-tab="' + id + '">' + pair[1] + dot + '</button>';
+    }).join('') + '</nav>';
+  }
+  function renderFishSelector() {
+    const fishes = Array.isArray(state.cloud.fishes) ? state.cloud.fishes : [];
+    if (!state.cloud.loggedIn || !fishes.length) return '';
+    const selected = currentFishUuid();
+    const selectedFish = currentFish();
+    const options = fishes.map(function (fish) {
+      return '<option value="' + esc(fish.uuid) + '"' + (fish.uuid === selected ? ' selected' : '') + '>' + esc((fish.name || fish.uuid) + ' · ' + (fish.state === 'online' ? '在线' : '离线')) + '</option>';
+    }).join('');
+    return '<div class="ghcb-work"><span>当前配置鱼：' + esc(selectedFish ? (selectedFish.name || selectedFish.uuid) : '') + '</span>' +
+      '<select data-change="fish-select">' + options + '</select>' +
+      '<span class="ghcb-hint">只切换配置页查看/编辑哪条鱼，不影响任何鱼的在线与同步。</span></div>';
+  }
+  function renderCloudSection() {
+    const cloud = state.cloud;
+    const fishes = Array.isArray(cloud.fishes) ? cloud.fishes : [];
+    const online = fishes.filter(function (fish) { return fish.state === 'online'; }).length;
+    const channelTextOf = function (value) { return ({ online: '监听中', off: '离线', error: '连接错误', denied: '被拒绝（Token 失效？）' })[value || 'off'] || '未启动'; };
+    const syncTextOf = function (sync) {
+      const value = (sync && sync.state) || 'off';
+      if (value === 'idle') return 'Git 已同步';
+      if (value === 'syncing') return 'Git 同步中…';
+      if (value === 'error') return 'Git 同步异常：' + String((sync && sync.lastError) || '未知错误');
+      if (value === 'off') return 'Git 未启动';
+      return 'Git 准备中…';
+    };
+    const proxyListening = !!(cloud.proxy && cloud.proxy.state === 'listening');
+    const header = '<div class="ghcb-card-h"><h3>云端接入</h3><span>' + (cloud.loggedIn ? '已接入 ' + fishes.length + ' 条鱼 · 在线 ' + online + ' 条 · 反代 ' + (proxyListening ? '127.0.0.1:' + cloud.proxy.port : '未启动') : '未登录') + '</span></div>';
+    if (!cloud.loggedIn) {
+      return '<section class="ghcb-card">' + header +
+        '<div class="ghcb-work">' +
+        '<input type="text" data-input="cloud-base" value="' + esc(state.cloudBase || cloud.baseUrl || cloud.defaultBaseUrl || '') + '" placeholder="服务器地址，如 https://www.ghclife.cn">' +
+        '<input type="text" data-input="cloud-user" value="' + esc(state.cloudUser || cloud.username || '') + '" placeholder="账号">' +
+        '<input type="password" data-input="cloud-pass" value="' + esc(state.cloudPass || '') + '" placeholder="密码（不落盘）">' +
+        '<button class="ghcb-primary" data-action="cloud-login">登录云端</button></div>' +
+        '<div class="ghcb-hint">登录后换取 API Token，账号下所有鱼都会同时接入本机（各自独立身体通道 + Git 同步 data/&lt;uuid&gt;）；密码不保存。</div>' +
+        (cloud.error ? '<div class="ghcb-err">' + esc(cloud.error) + '</div>' : '') + '</section>';
+    }
+    const rows = fishes.map(function (fish) {
+      const selected = fish.uuid === cloud.selectedFishUuid;
+      const avatarClass = 'ghcb-ava' + (fish.state === 'online' ? ' ghcb-g' : '');
+      const action = selected ? '<span class="ghcb-badge ghcb-g">当前配置</span>' : '<button data-action="cloud-select" data-uuid="' + esc(fish.uuid) + '">切换配置</button>';
+      return '<div class="ghcb-room" data-fish="' + esc(fish.uuid) + '">' +
+        '<span class="' + avatarClass + '">' + esc(String(fish.name || '?').slice(0, 1)) + '</span>' +
+        '<div class="ghcb-who"><div class="ghcb-nm">' + esc(fish.name || fish.uuid) + '</div><div class="ghcb-id">' + esc(fish.uuid) + ' · 通道 ' + channelTextOf(fish.state) + ' · ' + esc(syncTextOf(fish.sync)) + '</div></div>' +
+        action + '</div>';
+    }).join('');
+    return '<section class="ghcb-card">' + header +
+      '<div class="ghcb-room">' +
+      '<span class="ghcb-ava ghcb-g">云</span>' +
+      '<div class="ghcb-who"><div class="ghcb-nm">' + esc((cloud.username || '-') + ' · ' + (cloud.baseUrl || '-')) + '</div><div class="ghcb-id">账号级凭据 · 所有鱼共用登录，但运行状态、配置、同步各自独立</div></div>' +
+      '<span class="ghcb-badge ghcb-g">已登录</span>' +
+      '<button data-action="cloud-refresh">刷新鱼列表</button>' +
+      '<button class="ghcb-danger" data-action="cloud-logout">退出云端</button></div>' +
+      '<div class="ghcb-room-list">' + rows + '</div>' +
+      '<div class="ghcb-hint">登录后每条鱼都会同时在线。这里只切换下方「房间/本机/拦截」等配置页查看和编辑哪条鱼，不切换活跃鱼、不中断任何通道；同步副本固定在 data/&lt;uuid&gt;，鱼配置在 data/&lt;uuid&gt;/config/。网页控制台：' + esc(cloud.baseUrl || '') + ' 登录后进入。</div>' +
+      (cloud.error ? '<div class="ghcb-err">' + esc(cloud.error) + '</div>' : '') + '</section>';
+  }
+  function renderRoomSection() {
+    const kinds = Array.from(new Set(state.rooms.map(roomKindOf)));
+    const filters = [['all', '全部']].concat(kinds.map(function (kind) { return ['kind:' + kind, roomKindLabel(kind) || kind]; })).concat([['disabled', '已停用']]);
+    const filterButtons = filters.map(function (pair) {
+      return '<button data-action="room-filter" data-filter="' + esc(pair[0]) + '" class="' + (state.roomFilter === pair[0] ? 'ghcb-on' : '') + '">' + esc(pair[1]) + '</button>';
+    }).join('');
+    const error = state.roomsError ? '<div class="ghcb-err">' + esc(state.roomsError) + '</div>' : '';
+    return '<section class="ghcb-card">' +
+      '<div class="ghcb-card-h"><h3>房间档位</h3><span id="ghcb-room-count">' + esc(roomCountText()) + '</span></div>' +
+      '<div class="ghcb-toolbar"><div class="ghcb-seg">' + filterButtons + '</div>' +
+      '<label class="ghcb-search"><span class="ghcb-mag"></span><input type="text" data-input="room-query" value="' + esc(state.roomQuery) + '" placeholder="搜索房间名或通道 id…"></label></div>' +
+      error + '<div class="ghcb-room-list" id="ghcb-room-list">' + roomRowsHtml() + '</div>' +
+      '<div class="ghcb-hint">档位号属于人生数据（存一体服务）；模型映射属于本机身体（存 model-center.json）。修改档位后下一轮生效（直接切换模型，保留上下文）。</div></section>';
+  }
+  function renderRoomsPane() {
+    const rooms = state.rooms;
+    const enabledCount = rooms.filter(function (room) { return room.enabled; }).length;
+    const disabledCount = rooms.length - enabledCount;
+    const localCount = rooms.filter(isLocalRoom).length;
+    const organizerOptions = Array.isArray(state.organizer.options) ? state.organizer.options : [];
+    const organizerLabel = (organizerOptions.find(function (item) { return item.id === state.organizer.schedule; }) || {}).label || '关闭';
+    const optionButtons = organizerOptions.map(function (item) {
+      return '<button data-action="memory-schedule" data-schedule="' + esc(item.id) + '" class="' + (state.organizer.schedule === item.id ? 'ghcb-primary' : '') + '">' + esc(item.label) + '</button>';
+    }).join('');
+    return '<div class="ghcb-pane' + (state.tab === 'rooms' ? ' ghcb-on' : '') + '">' +
+      '<section class="ghcb-card ghcb-open-card">' +
+      '<div class="ghcb-card-h"><h3>开本机房间</h3><span>房间号 local:&lt;房名&gt;，房名不能含空格或冒号</span></div>' +
+      '<div class="ghcb-work">' +
+      '<input type="text" data-input="local-name" value="' + esc(state.localName) + '" placeholder="房名，例如 主人" style="flex:0 1 150px">' +
+      '<input type="text" data-input="local-text" value="' + esc(state.localText) + '" placeholder="第一句（默认 在吗）" style="flex:1 1 160px">' +
+      '<button class="ghcb-primary" data-action="local-open">开房间</button></div>' +
+      '<div class="ghcb-hint">发一条本机消息（主人身份 @鱼）→ 云端按现有规则唤醒 → 本机房间会话出现在当前宿主会话列表里。只有开房这条消息进编年史，之后的对话是普通房间会话。</div></section>' +
+      '<section class="ghcb-card"><div class="ghcb-card-h"><h3>记忆整理</h3><span>固定本机房间 · 自动：' + esc(organizerLabel) + '</span></div>' +
+      '<div class="ghcb-tools"><button class="ghcb-primary" data-action="memory-run">立即整理</button>' + optionButtons + '</div>' +
+      '<div class="ghcb-hint">「立即整理」是手动触发；右侧档位控制本机到点自动触发（关闭 / 每天 04:00 / 每天 04:00、16:00 / 每天 4 次 04:00、10:00、16:00、22:00，以 04:00 为节点每 6 小时一次）。关闭只关自动，手动按钮仍可点；到点往固定本机房间「记忆整理」发同一份整理指示，复用同一个会话。</div></section>' +
+      '<div class="ghcb-stats">' +
+      '<div class="ghcb-stat"><span class="ghcb-num">' + rooms.length + '</span><span class="ghcb-lab">房间总数</span></div>' +
+      '<div class="ghcb-stat"><span class="ghcb-num">' + enabledCount + '</span><span class="ghcb-lab">已启用</span></div>' +
+      '<div class="ghcb-stat"><span class="ghcb-num">' + disabledCount + '</span><span class="ghcb-lab">已停用</span></div>' +
+      '<div class="ghcb-stat"><span class="ghcb-num">' + localCount + '</span><span class="ghcb-lab">本机</span></div></div>' +
+      renderRoomSection() + '</div>';
+  }
+  function renderModelSection() {
+    const rows = state.modelRows.map(function (row, index) {
+      const enabled = row.enabled !== false;
+      return '<div class="ghcb-trow" data-model-index="' + index + '">' +
+        '<span class="ghcb-idx">' + (index + 1) + '</span>' +
+        '<button type="button" role="checkbox" aria-checked="' + (enabled ? 'true' : 'false') + '" aria-label="启用" class="ghcb-check ghcb-flag' + (enabled ? ' ghcb-on' : '') + '" data-action="model-enable" data-index="' + index + '"><span class="ghcb-cb-box"></span></button>' +
+        '<select class="ghcb-model-pick" aria-label="模型" data-change="model-pick" data-index="' + index + '" title="' + esc(modelDisplay(row)) + '">' + modelOptionsHtml(row) + '</select>' +
+        '<select class="ghcb-model-effort" aria-label="推理档位" data-change="model-effort" data-index="' + index + '">' + effortOptionsHtml(row) + '</select>' +
+        '<label class="ghcb-rebuild-field"><span class="ghcb-rebuild-label">重建K</span><input class="ghcb-model-rebuild" aria-label="重建 K" type="number" data-input="model-rebuild" data-index="' + index + '" value="' + Math.round((row.rebuildThresholdTokens == null ? 400000 : Number(row.rebuildThresholdTokens)) / 1000) + '"></label>' +
+        '<button class="ghcb-del" type="button" data-action="model-del" data-index="' + index + '" title="删除">×</button></div>';
+    }).join('');
+    const count = state.catalogSupported ? ('模型目录 ' + state.catalog.length + ' 个模型') : '当前宿主未提供模型目录';
+    return '<section class="ghcb-card">' +
+      '<div class="ghcb-card-h"><h3>模型档位表</h3><span>' + esc(count) + '</span></div>' +
+      '<div class="ghcb-thead"><span>#</span><span>启用</span><span>模型</span><span>推理</span><span>重建K</span><span></span></div>' +
+      '<div class="ghcb-tbody">' + rows + '</div>' +
+      '<div class="ghcb-tools"><button data-action="model-add">+ 添加一行</button>' +
+      '<button class="ghcb-primary" data-action="save-model">保存</button>' +
+      '<span class="ghcb-retry">chat retry（0-5，留空默认）<input type="number" min="0" max="5" data-input="chat-retry" value="' + esc(state.chatRetry) + '"></span></div>' +
+      '<div class="ghcb-hint">模型清单与推理档位在宿主提供时实时读取，不在本页保存副本；保存后下一轮生效（已存在会话直接切换模型，不重建）。</div></section>';
+  }
+  function renderRoomPresetSection() {
+    if (!state.presetSupported) return '';
+    const catalog = state.presetCatalog || {};
+    const agentOptions = Array.isArray(catalog.agent) ? catalog.agent : [];
+    const permissionOptions = catalog.permission && Array.isArray(catalog.permission.options) ? catalog.permission.options : [];
+    const agentList = agentOptions.length ? agentOptions : [{ id: state.roomPreset.agent, name: '' }];
+    const permissionList = permissionOptions.length ? permissionOptions : [{ value: state.roomPreset.permission, name: '' }];
+    const agentHtml = agentList.map(function (item) {
+      const id = String(item.id || item.name || '');
+      return '<option value="' + esc(id) + '"' + (state.roomPreset.agent === id ? ' selected' : '') + '>' + esc(item.name ? (item.name + '（' + id + '）') : id) + '</option>';
+    }).join('');
+    const permissionHtml = permissionList.map(function (item) {
+      const value = String(item.value || item.id || '');
+      return '<option value="' + esc(value) + '"' + (state.roomPreset.permission === value ? ' selected' : '') + '>' + esc(item.name ? (item.name + '（' + value + '）') : value) + '</option>';
+    }).join('');
+    return '<section class="ghcb-card"><div class="ghcb-card-h"><h3>房间会话预设</h3><span>工具集与权限取自当前宿主</span></div>' +
+      '<div class="ghcb-preset-row">' +
+      '<label class="ghcb-preset-field">工具集（agent preset）<select data-change="preset-agent">' + agentHtml + '</select></label>' +
+      '<label class="ghcb-preset-field">权限（permission preset）<select data-change="preset-permission">' + permissionHtml + '</select></label></div>' +
+      '<div class="ghcb-tools"><button class="ghcb-primary" data-action="save-room-preset">保存</button></div>' +
+      '<div class="ghcb-hint">选项来自当前宿主已定义的 preset（与模型选择同理，本页不新增模式、不新增权限档）；只影响之后新建/重建的房间会话——改完在房间点「重建」，或等上下文满自动重建后生效。</div></section>';
+  }
+  function renderModelPane() {
+    return '<div class="ghcb-pane' + (state.tab === 'model' ? ' ghcb-on' : '') + '">' + renderModelSection() + renderRoomPresetSection() + '</div>';
+  }
+  function renderLocalPane() {
+    const work = state.work || {};
+    const album = state.album || {};
+    const media = state.chronicleMedia || {};
+    const engineOk = !!(album.engine && album.engine.ok);
+    const lastCleanup = media.lastCleanup && media.lastCleanup.after ? ('上次清理 ' + media.lastCleanup.removedFiles + ' 个，剩 ' + media.lastCleanup.after.files + ' 个。') : '';
+    const autoClean = state.autoCleanup;
+    const workHtml = '<section class="ghcb-card"><div class="ghcb-card-h"><h3>工作区</h3><span>' + (work.exists ? ('当前占用 ' + formatBytes(work.sizeBytes)) : '目录不存在') + '</span></div>' +
+      '<div class="ghcb-work"><input type="text" data-input="work-path" value="' + esc(state.workPath) + '" placeholder="绝对路径；留空恢复默认（当前鱼数据根/work）">' +
+      '<button class="ghcb-primary" data-action="save-work">保存路径</button><button data-action="open-work">打开文件夹</button><button class="ghcb-danger" data-action="clear-work">' + (state.clearArmed ? '确认清空？' : '清空') + '</button></div>' +
+      '<div class="ghcb-hint">工作区是草稿区（临时脚本/产物），属于当前鱼的本机配置，不随人生存档迁移；清空只删内容保留目录。默认：' + esc(work.defaultDir || '当前鱼数据根/work') + '</div></section>';
+    const albumHtml = '<section class="ghcb-card"><div class="ghcb-card-h"><h3>相册</h3><span>' + (engineOk ? '图库引擎 7301 在线' : '图库引擎未部署（可选）') + '</span></div>' +
+      '<div class="ghcb-work"><input type="text" data-input="album-path" value="' + esc(state.albumPath) + '" placeholder="绝对路径；留空恢复默认（当前鱼数据根/media）">' +
+      '<button class="ghcb-primary" data-action="save-album">保存路径</button><button data-action="open-album"' + (engineOk ? '' : ' disabled') + '>' + (engineOk ? '打开相册管理' : '未部署图库引擎') + '</button></div>' +
+      '<div class="ghcb-hint">相册是当前鱼的本机文件夹。图库引擎 7301 是独立可选外部组件（不随本插件内置）：已部署时可用语义搜图/以图搜图/索引管理页；未部署时不影响发图、人生数据和编年史附件，直接忽略即可。默认：' + esc(album.defaultDir || '当前鱼数据根/media') + '</div></section>';
+    const mediaHtml = '<section class="ghcb-card"><div class="ghcb-card-h"><h3>编年史附件</h3><span>' + (media.exists ? ('当前占用 ' + formatBytes(media.sizeBytes) + ' · ' + (media.fileCount || 0) + ' 个文件') : '目录不存在') + '</span></div>' +
+      '<div class="ghcb-work"><input type="text" data-input="media-path" value="' + esc(state.mediaPath) + '" placeholder="绝对路径；留空恢复默认（当前鱼数据根/chronicle-media）">' +
+      '<button class="ghcb-primary" data-action="save-chronicle-media">保存设置</button><button data-action="open-chronicle-media">打开文件夹</button></div>' +
+      '<div class="ghcb-work"><button type="button" role="checkbox" aria-checked="' + (autoClean ? 'true' : 'false') + '" class="ghcb-check ghcb-flag' + (autoClean ? ' ghcb-on' : '') + '" data-action="toggle-auto-cleanup"><span class="ghcb-cb-box"></span><span>自动清理旧附件</span></button>' +
+      '<span class="ghcb-retry">最多占用<input type="number" min="1" data-input="max-mb" value="' + esc(state.maxMb) + '">MB</span></div>' +
+      '<div class="ghcb-hint">编年史附件是当前鱼的聊天媒体本机缓存（图/语音/视频，按内容哈希存放），按鱼隔离、不随人生存档上云；改路径后旧文件不迁移，找不到就算。自动清理会在占用超过上限时删除最旧的缓存文件到上限的一半（默认 1024 MB，即超过 1 GB 清到 512 MB，每 5 分钟检查一次）；清理不影响云端编年史文字记录，旧事件里的媒体会显示找不到。' + (lastCleanup ? ' ' + esc(lastCleanup) : '') + '默认：' + esc(media.defaultDir || '当前鱼数据根/chronicle-media') + '</div></section>';
+    return '<div class="ghcb-pane' + (state.tab === 'local' ? ' ghcb-on' : '') + '">' + workHtml + albumHtml + mediaHtml + '</div>';
+  }
+  function renderGuardPane() {
+    const phrases = Array.isArray(state.antiba.phrases) ? state.antiba.phrases : [];
+    const enabled = state.antibaEnabled;
+    return '<div class="ghcb-pane' + (state.tab === 'guard' ? ' ghcb-on' : '') + '">' +
+      '<section class="ghcb-card"><div class="ghcb-card-h"><h3>发送拦截（防八股）</h3><span>' + phrases.length + ' 条规则</span></div>' +
+      '<button type="button" role="checkbox" aria-checked="' + (enabled ? 'true' : 'false') + '" class="ghcb-check ghcb-flag' + (enabled ? ' ghcb-on' : '') + '" data-action="toggle-antiba"><span class="ghcb-cb-box"></span><span>启用发送前检查</span></button>' +
+      '<textarea rows="10" data-input="antiba-text" placeholder="一行一条；xx/xxx 可作通配占位符（如 这xxx我xxx、xx比xx重），re: 开头按正则匹配原文">' + esc(state.antibaText) + '</textarea>' +
+      '<div class="ghcb-work"><button class="ghcb-primary" data-action="save-antiba">保存规则</button></div>' +
+      '<div class="ghcb-hint">命中时发送工具会报错并列出命中的规则词/原文片段，让鱼先自查；确需原样发送时带 force + force_reason。普通行去掉空白与标点后做子串匹配；xx/xxx 代表至少 1 个不含标点与空白的字符（如 这xxx我xxx、xx比xx重，不跨小句）；re: 开头按正则匹配原文。只匹配单条消息；检查不可达时放行（fail-open），命中和强制发送写入 life-bridge.log。</div></section></div>';
+  }
+  function render() {
+    const cloud = state.cloud;
+    const consoleUrl = String(cloud.baseUrl || state.cloudBase || cloud.defaultBaseUrl || '').trim();
+    const consoleBanner = '<a class="ghcb-console-banner" href="' + esc(consoleUrl) + '" target="_blank" rel="noopener"><span class="ghcb-console-kicker">网页控制台（登录 / 注册 / 看面板 · 新标签打开）</span><span class="ghcb-console-url">' + esc(consoleUrl) + ' ↗</span></a>';
+    const body = '<header><h2>生命服务 · 身体管理</h2><p class="ghcb-sub">云端接入把账号下全部鱼同时接到本机身体：每条鱼独立数据根、独立配置、独立身体通道与 Git 同步。设置页只切换当前查看/编辑配置的鱼，不切换运行状态。模型档位表是身体能力配置（模型清单由当前宿主提供时同步）；房间/工作区/相册/编年史附件/发送拦截/记忆整理按鱼隔离。</p></header>' +
+      renderFishSelector() + renderTabs() +
+      '<div class="ghcb-pane' + (state.tab === 'cloud' ? ' ghcb-on' : '') + '">' +
+      consoleBanner +
+      renderCloudSection() + '</div>' +
+      renderRoomsPane() + renderModelPane() + renderLocalPane() + renderGuardPane();
+    root.innerHTML = body;
+  }
+
+  function refreshRoomList() {
+    const list = document.getElementById('ghcb-room-list');
+    const count = document.getElementById('ghcb-room-count');
+    if (list) list.innerHTML = roomRowsHtml();
+    if (count) count.textContent = roomCountText();
+  }
+  function applyCloud(data) {
+    if (!data || typeof data !== 'object' || !('fishes' in data || 'loggedIn' in data)) return;
+    state.cloud = data;
+    if (data.baseUrl) state.cloudBase = data.baseUrl;
+    if (data.username) state.cloudUser = data.username;
+  }
+  async function loadModel() {
+    try {
+      const data = await apiGet('model');
+      const model = data.model || { chain: [], chatRetry: null };
+      state.model = model;
+      const chain = Array.isArray(model.chain) ? model.chain : [];
+      state.modelRows = chain.map(function (row) { return Object.assign({}, row); });
+      state.chatRetry = model.chatRetry === null || model.chatRetry === undefined ? '' : String(model.chatRetry);
+    } catch (error) {
+      toast('模型档位表读取失败：' + errText(error), true);
+    }
+  }
+  async function loadCatalog() {
+    try {
+      const data = await apiGet('catalog');
+      state.catalogSupported = data.supported === true;
+      state.catalog = Array.isArray(data.models) ? data.models : [];
+    } catch (error) {
+      toast('模型目录读取失败：' + errText(error), true);
+    }
+  }
+  async function loadRoomPreset() {
+    try {
+      const data = await apiGet('presets');
+      state.presetSupported = data.supported === true;
+      const current = data.current && typeof data.current === 'object' ? data.current : {};
+      state.roomPreset = { agent: String(current.agent || ''), permission: String(current.permission || '') };
+      state.presetCatalog = {
+        agent: Array.isArray(data.agent) ? data.agent : [],
+        permission: data.permission && typeof data.permission === 'object' ? data.permission : { options: [], defaultPreset: '' },
+      };
+    } catch (error) {
+      toast('房间预设读取失败：' + errText(error), true);
+    }
+  }
+  async function loadCloudStatus() {
+    try {
+      applyCloud(await apiGet('cloud-status'));
+    } catch (error) {
+      toast('云端状态读取失败：' + errText(error), true);
+    }
+  }
+  async function loadRooms(fishId) {
+    if (!fishId || currentFishUuid() !== fishId) return;
+    state.roomsLoading = true;
+    state.roomsError = '';
+    try {
+      const data = await apiGet('rooms', fishId);
+      if (currentFishUuid() !== fishId) return;
+      state.rooms = Array.isArray(data.rooms) ? data.rooms : [];
+    } catch (error) {
+      if (currentFishUuid() !== fishId) return;
+      state.roomsError = '房间读取失败：' + errText(error);
+      state.rooms = [];
+    } finally {
+      if (currentFishUuid() === fishId) state.roomsLoading = false;
+    }
+  }
+  async function loadWork(fishId) {
+    if (!fishId || currentFishUuid() !== fishId) return;
+    try {
+      const data = await apiGet('work', fishId);
+      if (currentFishUuid() !== fishId) return;
+      state.work = { workDir: data.workDir || '', defaultDir: data.defaultDir || '', exists: !!data.exists, sizeBytes: Number(data.sizeBytes) || 0 };
+      state.workPath = data.workDir || '';
+    } catch (error) {
+      if (currentFishUuid() === fishId) toast('工作区读取失败：' + errText(error), true);
+    }
+  }
+  async function loadAlbum(fishId) {
+    if (!fishId || currentFishUuid() !== fishId) return;
+    try {
+      const data = await apiGet('album', fishId);
+      if (currentFishUuid() !== fishId) return;
+      state.album = { albumDir: data.albumDir || '', defaultDir: data.defaultDir || '', exists: !!data.exists, engine: data.engine || { ok: false } };
+      state.albumPath = data.albumDir || '';
+    } catch (error) {
+      if (currentFishUuid() === fishId) toast('相册读取失败：' + errText(error), true);
+    }
+  }
+  async function loadChronicleMedia(fishId) {
+    if (!fishId || currentFishUuid() !== fishId) return;
+    try {
+      const data = await apiGet('chronicle-media', fishId);
+      if (currentFishUuid() !== fishId) return;
+      state.chronicleMedia = {
+        mediaDir: data.mediaDir || '', defaultDir: data.defaultDir || '', exists: !!data.exists,
+        sizeBytes: Number(data.sizeBytes) || 0, fileCount: Number(data.fileCount) || 0,
+        cleanup: data.cleanup && typeof data.cleanup === 'object' ? data.cleanup : null, lastCleanup: data.lastCleanup || null,
+      };
+      state.mediaPath = data.mediaDir || '';
+      const cleanup = data.cleanup || {};
+      state.autoCleanup = cleanup.enabled !== false;
+      state.maxMb = Math.max(1, Math.round((cleanup.maxBytes || (1024 * 1024 * 1024)) / (1024 * 1024)));
+    } catch (error) {
+      if (currentFishUuid() === fishId) toast('编年史附件读取失败：' + errText(error), true);
+    }
+  }
+  async function loadAntiba(fishId) {
+    if (!fishId || currentFishUuid() !== fishId) return;
+    try {
+      const data = await apiGet('antiba', fishId);
+      if (currentFishUuid() !== fishId) return;
+      state.antiba = { enabled: data.enabled !== false, phrases: Array.isArray(data.phrases) ? data.phrases : [] };
+      state.antibaEnabled = data.enabled !== false;
+      state.antibaText = Array.isArray(data.phrases) ? data.phrases.join('\n') : '';
+    } catch (error) {
+      if (currentFishUuid() === fishId) toast('发送拦截规则读取失败：' + errText(error), true);
+    }
+  }
+  async function loadMemoryOrganizer(fishId) {
+    if (!fishId || currentFishUuid() !== fishId) return;
+    try {
+      const data = await apiGet('memory-organizer', fishId);
+      if (currentFishUuid() !== fishId) return;
+      state.organizer = { schedule: String(data.schedule || ''), options: Array.isArray(data.options) ? data.options : [] };
+    } catch (error) {
+      if (currentFishUuid() === fishId) toast('记忆整理档位读取失败：' + errText(error), true);
+    }
+  }
+  async function loadFishData(fishId) {
+    if (!fishId) {
+      state.rooms = [];
+      state.roomsLoading = false;
+      render();
+      return;
+    }
+    await Promise.all([
+      loadRooms(fishId), loadWork(fishId), loadAlbum(fishId),
+      loadChronicleMedia(fishId), loadAntiba(fishId), loadMemoryOrganizer(fishId),
+    ]);
+    if (currentFishUuid() === fishId) render();
+  }
+  async function loadAll() {
+    await Promise.all([loadModel(), loadCatalog(), loadRoomPreset(), loadCloudStatus()]);
+    render();
+    const fishId = currentFishUuid();
+    if (fishId) await loadFishData(fishId);
+    else {
+      state.roomsLoading = false;
+      render();
+    }
+  }
+  async function loginCloud() {
+    if (state.busy) return;
+    const base = String(state.cloudBase || state.cloud.baseUrl || state.cloud.defaultBaseUrl || '').trim();
+    const username = String(state.cloudUser || '').trim();
+    const password = String(state.cloudPass || '');
+    if (!base) { toast('请先填写服务器地址', true); return; }
+    state.busy = 'cloud-login';
+    try {
+      const data = await apiPost({ action: 'cloud-login', baseUrl: base, username, password });
+      state.cloudPass = '';
+      applyCloud(data);
+      render();
+      await loadFishData(currentFishUuid());
+      toast('已接入云端');
+    } catch (error) {
+      toast('接入失败：' + errText(error), true);
+    } finally {
+      state.busy = '';
+    }
+  }
+  async function logoutCloud() {
+    if (state.busy) return;
+    state.busy = 'cloud-logout';
+    try {
+      const data = await apiPost({ action: 'cloud-logout' });
+      applyCloud(data);
+      state.rooms = [];
+      state.roomsLoading = false;
+      render();
+      toast('已退出云端');
+    } catch (error) {
+      toast('退出失败：' + errText(error), true);
+    } finally {
+      state.busy = '';
+    }
+  }
+  async function refreshCloud() {
+    if (state.busy) return;
+    state.busy = 'cloud-refresh';
+    try {
+      applyCloud(await apiPost({ action: 'cloud-refresh' }));
+      render();
+      await loadFishData(currentFishUuid());
+      toast('已刷新云端鱼列表与状态');
+    } catch (error) {
+      toast('刷新失败：' + errText(error), true);
+    } finally {
+      state.busy = '';
+    }
+  }
+  async function selectCloudFish(uuid) {
+    if (state.busy || !uuid) return;
+    state.busy = 'cloud-select';
+    try {
+      applyCloud(await apiPost({ action: 'cloud-select', uuid }));
+      render();
+      await loadFishData(currentFishUuid());
+      toast('已切换下方配置查看的鱼（运行状态不变）');
+    } catch (error) {
+      toast('切换失败：' + errText(error), true);
+    } finally {
+      state.busy = '';
+    }
+  }
+  async function saveModel() {
+    if (state.busy) return;
+    state.busy = 'save-model';
+    try {
+      await apiPost({ action: 'save-model', chain: state.modelRows, chatRetry: state.chatRetry });
+      toast('档位表已保存，热生效');
+      await loadModel();
+      render();
+    } catch (error) {
+      toast('保存失败：' + errText(error), true);
+    } finally {
+      state.busy = '';
+    }
+  }
+  async function saveRoomPreset() {
+    if (state.busy) return;
+    state.busy = 'save-room-preset';
+    try {
+      await apiPost({ action: 'save-room-preset', agent: state.roomPreset.agent, permission: state.roomPreset.permission });
+      toast('房间会话预设已保存，重建后生效');
+      await loadRoomPreset();
+      render();
+    } catch (error) {
+      toast('保存失败：' + errText(error), true);
+    } finally {
+      state.busy = '';
+    }
+  }
+  async function openLocalRoom() {
+    if (state.localBusy) return;
+    const name = String(state.localName || '').trim();
+    const first = String(state.localText || '').trim() || '在吗';
+    const fishId = currentFishUuid();
+    if (!name) { toast('请先填房名', true); return; }
+    if (!fishId) { toast('请先登录云端', true); return; }
+    state.localBusy = true;
+    try {
+      await apiPost({ action: 'local-room-open', fishId, name, text: first });
+      try { localStorage.setItem('ghcb.localRoom.name', name); localStorage.setItem('ghcb.localRoom.text', first); } catch (error) { /* 忽略本地预填失败 */ }
+      toast('已发出「' + first + '」→ 本机房间「' + name + '」，几秒后会话出现在当前宿主会话列表');
+      setTimeout(function () { const id = currentFishUuid(); if (id) loadRooms(id).then(function () { if (currentFishUuid() === id) render(); }); }, 4000);
+    } catch (error) {
+      toast('开房失败：' + errText(error), true);
+    } finally {
+      state.localBusy = false;
+    }
+  }
+  async function runMemoryOrganize() {
+    if (state.organizeBusy) return;
+    const fishId = currentFishUuid();
+    if (!fishId) { toast('请先登录云端', true); return; }
+    state.organizeBusy = true;
+    try {
+      const data = await apiPost({ action: 'memory-organize-run', fishId });
+      toast('已触发记忆整理 → 「' + String((data && data.name) || '记忆整理') + '」，稍后到该房间会话查看结果');
+      setTimeout(function () { const id = currentFishUuid(); if (id) loadRooms(id).then(function () { if (currentFishUuid() === id) render(); }); }, 4000);
+    } catch (error) {
+      toast('触发记忆整理失败：' + errText(error), true);
+    } finally {
+      state.organizeBusy = false;
+    }
+  }
+  async function saveMemoryOrganizer(schedule) {
+    if (state.busy) return;
+    const fishId = currentFishUuid();
+    if (!fishId) return;
+    state.busy = 'save-memory-organizer';
+    try {
+      const data = await apiPost({ action: 'save-memory-organizer', fishId, schedule });
+      state.organizer.schedule = String(data.schedule || schedule);
+      render();
+      toast('自动整理档位已保存：' + String(data.label || schedule));
+    } catch (error) {
+      toast('自动整理档位保存失败：' + errText(error), true);
+    } finally {
+      state.busy = '';
+    }
+  }
+  async function changeRoom(roomId, modelRow) {
+    const fishId = currentFishUuid();
+    if (!fishId) return;
+    const room = state.rooms.find(function (item) { return item.id === roomId; });
+    if (!room) return;
+    const previous = room.modelRow;
+    room.modelRow = modelRow;
+    try {
+      await apiPost({ action: 'set-room-model', fishId, id: roomId, modelRow });
+      toast('「' + room.displayName + '」已切到档 ' + modelRow);
+    } catch (error) {
+      if (currentFishUuid() === fishId) {
+        room.modelRow = previous;
+        render();
+      }
+      toast('档位保存失败：' + errText(error), true);
+    }
+  }
+  async function saveWork() {
+    if (state.busy) return;
+    const fishId = currentFishUuid();
+    if (!fishId) return;
+    state.busy = 'save-work';
+    try {
+      const data = await apiPost({ action: 'save-work', fishId, path: String(state.workPath || '').trim() });
+      toast('工作目录已保存：' + data.workDir);
+      await loadWork(fishId);
+      render();
+    } catch (error) {
+      toast('保存失败：' + errText(error), true);
+    } finally {
+      state.busy = '';
+    }
+  }
+  async function openWork() {
+    const fishId = currentFishUuid();
+    if (!fishId) return;
+    try { await apiPost({ action: 'open-work', fishId }); } catch (error) { toast('打开失败：' + errText(error), true); }
+  }
+  async function clearWork() {
+    const fishId = currentFishUuid();
+    if (!fishId || state.busy) return;
+    state.busy = 'clear-work';
+    try {
+      const data = await apiPost({ action: 'clear-work', fishId });
+      toast('工作区已清空（' + (data.removed || 0) + ' 项）');
+      await loadWork(fishId);
+      render();
+    } catch (error) {
+      toast('清空失败：' + errText(error), true);
+    } finally {
+      state.busy = '';
+    }
+  }
+  async function saveAlbum() {
+    if (state.busy) return;
+    const fishId = currentFishUuid();
+    if (!fishId) return;
+    state.busy = 'save-album';
+    try {
+      const data = await apiPost({ action: 'save-album', fishId, path: String(state.albumPath || '').trim() });
+      toast('相册目录已保存：' + data.albumDir);
+      await loadAlbum(fishId);
+      render();
+    } catch (error) {
+      toast('保存失败：' + errText(error), true);
+    } finally {
+      state.busy = '';
+    }
+  }
+  async function openAlbum() {
+    const fishId = currentFishUuid();
+    if (!fishId) return;
+    try { await apiPost({ action: 'open-album', fishId }); } catch (error) { toast('打开失败：' + errText(error), true); }
+  }
+  async function saveChronicleMedia() {
+    if (state.busy) return;
+    const fishId = currentFishUuid();
+    if (!fishId) return;
+    const maxMb = Number(state.maxMb);
+    if (!Number.isFinite(maxMb) || maxMb < 1) { toast('最多占用需为不小于 1 的 MB 数', true); return; }
+    state.busy = 'save-chronicle-media';
+    try {
+      const data = await apiPost({
+        action: 'save-chronicle-media', fishId, path: String(state.mediaPath || '').trim(),
+        cleanup: { enabled: !!state.autoCleanup, maxBytes: Math.round(maxMb * 1024 * 1024) },
+      });
+      toast('编年史附件设置已保存：' + data.mediaDir);
+      await loadChronicleMedia(fishId);
+      render();
+    } catch (error) {
+      toast('保存失败：' + errText(error), true);
+    } finally {
+      state.busy = '';
+    }
+  }
+  async function openChronicleMedia() {
+    const fishId = currentFishUuid();
+    if (!fishId) return;
+    try { await apiPost({ action: 'open-chronicle-media', fishId }); } catch (error) { toast('打开失败：' + errText(error), true); }
+  }
+  async function saveAntiba() {
+    if (state.busy) return;
+    const fishId = currentFishUuid();
+    if (!fishId) return;
+    const phrases = String(state.antibaText || '').split('\n').map(function (line) { return line.trim(); }).filter(Boolean);
+    state.busy = 'save-antiba';
+    try {
+      const data = await apiPost({ action: 'save-antiba', fishId, enabled: !!state.antibaEnabled, phrases });
+      toast('发送拦截规则已保存：' + (data.phrases || 0) + ' 条');
+      await loadAntiba(fishId);
+      render();
+    } catch (error) {
+      toast('保存失败：' + errText(error), true);
+    } finally {
+      state.busy = '';
+    }
+  }
+  const appEl = document.getElementById('app');
+  appEl.addEventListener('click', function (event) {
+    const target = event.target && event.target.closest ? event.target.closest('[data-action]') : null;
+    if (!target || !appEl.contains(target)) return;
+    const action = target.dataset.action;
+    if (action === 'tab') {
+      state.tab = target.dataset.tab || 'cloud';
+      try { history.replaceState(null, '', '#' + state.tab); } catch (error) { /* 忽略 hash 更新失败 */ }
+      render();
+      return;
+    }
+    if (action === 'room-filter') { state.roomFilter = target.dataset.filter || 'all'; render(); return; }
+    if (action === 'cloud-login') { void loginCloud(); return; }
+    if (action === 'cloud-logout') { void logoutCloud(); return; }
+    if (action === 'cloud-refresh') { void refreshCloud(); return; }
+    if (action === 'cloud-select') { void selectCloudFish(target.dataset.uuid); return; }
+    if (action === 'local-open') { void openLocalRoom(); return; }
+    if (action === 'memory-run') { void runMemoryOrganize(); return; }
+    if (action === 'memory-schedule') { void saveMemoryOrganizer(target.dataset.schedule); return; }
+    if (action === 'model-add') {
+      state.modelRows.push({ provider: '', model: '', enabled: true, reasoningEffort: '', rebuildThresholdTokens: 400000 });
+      render();
+      return;
+    }
+    if (action === 'model-del') {
+      const index = Number(target.dataset.index);
+      if (Number.isInteger(index) && index >= 0 && index < state.modelRows.length) {
+        state.modelRows.splice(index, 1);
+        render();
+      }
+      return;
+    }
+    if (action === 'model-enable') {
+      const index = Number(target.dataset.index);
+      if (state.modelRows[index]) {
+        state.modelRows[index].enabled = state.modelRows[index].enabled === false;
+        render();
+      }
+      return;
+    }
+    if (action === 'save-model') { void saveModel(); return; }
+    if (action === 'save-room-preset') { void saveRoomPreset(); return; }
+    if (action === 'save-work') { void saveWork(); return; }
+    if (action === 'open-work') { void openWork(); return; }
+    if (action === 'clear-work') {
+      if (!state.clearArmed) {
+        state.clearArmed = true;
+        render();
+        clearTimeout(clearArmedTimer);
+        clearArmedTimer = setTimeout(function () { state.clearArmed = false; render(); }, 4000);
+        return;
+      }
+      state.clearArmed = false;
+      clearTimeout(clearArmedTimer);
+      void clearWork();
+      return;
+    }
+    if (action === 'save-album') { void saveAlbum(); return; }
+    if (action === 'open-album') { void openAlbum(); return; }
+    if (action === 'save-chronicle-media') { void saveChronicleMedia(); return; }
+    if (action === 'open-chronicle-media') { void openChronicleMedia(); return; }
+    if (action === 'toggle-auto-cleanup') { state.autoCleanup = !state.autoCleanup; render(); return; }
+    if (action === 'save-antiba') { void saveAntiba(); return; }
+    if (action === 'toggle-antiba') { state.antibaEnabled = !state.antibaEnabled; render(); return; }
+  });
+  appEl.addEventListener('input', function (event) {
+    const el = event.target;
+    if (!el || !el.dataset || !el.dataset.input) return;
+    const key = el.dataset.input;
+    if (key === 'cloud-base') state.cloudBase = el.value;
+    else if (key === 'cloud-user') state.cloudUser = el.value;
+    else if (key === 'cloud-pass') state.cloudPass = el.value;
+    else if (key === 'local-name') state.localName = el.value;
+    else if (key === 'local-text') state.localText = el.value;
+    else if (key === 'room-query') { state.roomQuery = el.value; refreshRoomList(); }
+    else if (key === 'model-rebuild') {
+      const index = Number(el.dataset.index);
+      const value = Number(el.value);
+      if (state.modelRows[index] && Number.isFinite(value)) state.modelRows[index].rebuildThresholdTokens = value * 1000;
+    } else if (key === 'chat-retry') state.chatRetry = el.value;
+    else if (key === 'work-path') state.workPath = el.value;
+    else if (key === 'album-path') state.albumPath = el.value;
+    else if (key === 'media-path') state.mediaPath = el.value;
+    else if (key === 'max-mb') state.maxMb = el.value;
+    else if (key === 'antiba-text') state.antibaText = el.value;
+  });
+  appEl.addEventListener('change', function (event) {
+    const el = event.target;
+    if (!el || !el.dataset || !el.dataset.change) return;
+    const key = el.dataset.change;
+    if (key === 'fish-select') { void selectCloudFish(el.value); return; }
+    if (key === 'model-pick') {
+      const index = Number(el.dataset.index);
+      const row = state.modelRows[index];
+      if (!row) return;
+      const pair = parseKey(el.value);
+      row.provider = pair[0];
+      row.model = pair[1];
+      const item = catalogItem(row);
+      if (item) {
+        const ids = (item.efforts || []).map(function (effort) { return effort.id; });
+        if (item.defaultEffort && ids.includes(item.defaultEffort)) row.reasoningEffort = item.defaultEffort;
+        else if (!ids.includes(row.reasoningEffort || '')) row.reasoningEffort = ids[0] || '';
+      }
+      render();
+      return;
+    }
+    if (key === 'model-effort') {
+      const index = Number(el.dataset.index);
+      if (state.modelRows[index]) state.modelRows[index].reasoningEffort = el.value;
+      return;
+    }
+    if (key === 'room-model') { void changeRoom(el.dataset.roomId, Number(el.value)); return; }
+    if (key === 'preset-agent') { state.roomPreset.agent = el.value; return; }
+    if (key === 'preset-permission') { state.roomPreset.permission = el.value; return; }
+  });
+  try {
+    state.localName = localStorage.getItem('ghcb.localRoom.name') || state.localName;
+    state.localText = localStorage.getItem('ghcb.localRoom.text') || state.localText;
+  } catch (error) { /* 本地预填不可用时使用默认值 */ }
+  render();
+  void loadAll();
+
+})();
+</script>
+</body>
+</html>

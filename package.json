@@ -1,0 +1,61 @@
+{
+  "name": "ghc-modules-bioniclife",
+  "version": "4.18.23",
+  "description": "GHC Bionic Life: connect DeepSeek Harness to a cloud-hosted fish life service with memory, bonds, chronicle and room sessions",
+  "type": "module",
+  "main": "adapters/dsh/index.js",
+  "exports": {
+    ".": "./adapters/dsh/index.js",
+    "./client": "./adapters/dsh/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "icon": "icon.svg",
+  "author": "Guan",
+  "license": "MIT",
+  "homepage": "https://www.ghclife.cn",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "ai-companion",
+    "life",
+    "memory",
+    "bionic"
+  ],
+  "engines": {
+    "node": ">=24",
+    "dsh": "^0.4.0-rc.1"
+  },
+  "files": [
+    "adapters/dsh",
+    "adapters/antigravity",
+    "core/*.py",
+    "core/*.js",
+    "core/*.mjs",
+    "core/texts.json",
+    "core/index.html",
+    "core/GhcPlatformRules.md",
+    "mcp",
+    "skills",
+    "locale/*.json",
+    "docs",
+    "USAGE.md",
+    "LICENSE",
+    "icon.png",
+    "icon.svg",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

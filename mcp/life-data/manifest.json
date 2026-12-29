@@ -1,0 +1,14 @@
+{
+  "id": "life-data",
+  "name": "ghc-modules-bioniclife-life-data",
+  "kind": "mcp",
+  "hosts": ["standalone", "dsh", "qoder", "generic-mcp"],
+  "entry": "server.py",
+  "transport": "stdio",
+  "backend": "http://127.0.0.1:7300",
+  "tools": 28,
+  "env": {
+    "GHC_LIFE_URL": "http://127.0.0.1:7300"
+  },
+  "notes": "人生数据面：life/world/bonds/chronicle/timeline/memory/person + 房间运行时（已并入一体服务）；真后端为云端一体服务（本机反代 7300）"
+}

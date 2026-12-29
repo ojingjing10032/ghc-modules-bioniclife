@@ -1,0 +1,73 @@
+# ghc-modules-bioniclife：公共核心 + 宿主桥接 + 通用 MCP
+# 路径与端口由适配层从 instance.json / 环境变量推导，这里只保留静态开关。
+- insert:
+    - id: ghc-bionic-life
+      name: 'ghc-modules-bioniclife'
+      config:
+        enabled: true
+        dshHome: !!js dshHomePath('.')
+        bridge:
+          enabled: true
+          port: 6197
+          preset: standard
+        autoRead:
+          enabled: true
+          limit: 40
+          days: 3
+          timeoutMs: 3000
+        contextImports:
+          enabled: true
+          scanImports: true
+          instructionFiles:
+            - AGENTS.md
+          expandLoadedInstructions: true
+          maxDepth: 3
+          maxFileBytes: 65536
+          maxTotalBytes: 131072
+          injectOn:
+            - startup
+            - resume
+            - clear
+            - compact
+          liveMode: off
+          watchDebounceMs: 1200
+          minReinjectIntervalMs: 0
+          detectedLocale: zh
+    - id: bionic-skill-files
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: bionic-files
+        includeDefaultRoots: false
+        customSkillDirs:
+          - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('ghc-modules-bioniclife/package.json')), 'skills')
+    - id: bionic-data-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: ghc_life
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('ghc-modules-bioniclife/package.json')), 'mcp', 'launcher.js')
+          - life-data
+        failOnStartupError: false
+    - id: bionic-media-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: ghc_media
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('ghc-modules-bioniclife/package.json')), 'mcp', 'launcher.js')
+          - life-media
+        failOnStartupError: false
+    - id: bionic-antiba-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: ghc_antiba
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('ghc-modules-bioniclife/package.json')), 'mcp', 'launcher.js')
+          - antiba
+        failOnStartupError: false
+

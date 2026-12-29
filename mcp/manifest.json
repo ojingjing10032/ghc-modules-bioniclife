@@ -1,0 +1,34 @@
+{
+  "name": "bionic",
+  "transport": "stdio",
+  "command": "node",
+  "args": ["launcher.js", "<life-data|life-media|antiba>"],
+  "env": {
+    "GHC_PYTHON": "可选：python 解释器绝对路径"
+  },
+  "services": [
+    {
+      "id": "life-data",
+      "server": "life-data/server.py",
+      "backend": "http://127.0.0.1:7300",
+      "tools": 28,
+      "about": "人生数据/羁绊/编年史/记忆/房间"
+    },
+    {
+      "id": "life-media",
+      "server": "life-media/server.py",
+      "backend": "http://127.0.0.1:7301",
+      "tools": 7,
+      "optional": true,
+      "about": "可选相册检索/以图搜图/索引；仅可选图库后端（本机 7301，不随本插件内置）已部署时暴露工具，未部署时工具列表为空"
+    },
+    {
+      "id": "antiba",
+      "server": "antiba/server.py",
+      "backend": "core /api/core/antiba/check",
+      "tools": 1,
+      "about": "发送前口癖/八股自检（公共核心口癖引擎）"
+    }
+  ],
+  "notes": "三个功能 MCP：人生数据面（本机反代 7300 → 云端一体服务，工具定义复用 core/tools.py）/ 可选图库面（本机 7301 可选图库后端，不随本插件内置；未部署时无工具，直接忽略）/ 发送前口癖自检（调公共核心 /api/core/antiba/check，引擎 core/antiba.py）；发送不归本插件（用当前宿主已安装器官提供的发送工具；本插件不绑定任何平台）。launcher 从插件自身目录用 Python 拉起对应 server.py。"
+}
