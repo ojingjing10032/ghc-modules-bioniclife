@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "title": {
+    "en": "GHC Bionic Life plugins",
+    "zh": "GHC Bionic Life 人生插件"
+  },
+  "description": {
+    "en": "Plugin index for GHC Bionic Life, a cloud-hosted AI companion life service for DeepSeek Harness.",
+    "zh": "GHC Bionic Life（鱼上云）人生插件的 DeepSeek Harness 插件索引。"
+  },
+  "metadata": {
+    "categories": {
+      "companion": {
+        "title": {
+          "en": "Companion & life",
+          "zh": "陪伴与人生"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "ghc-modules-bioniclife",
+      "title": {
+        "en": "GHC Bionic Life",
+        "zh": "人生插件（GHC Bionic Life）"
+      },
+      "description": {
+        "en": "Connects DeepSeek Harness to the GHC Bionic Life cloud service: cloud-hosted fish personas with memory, bonds, chronicle and room sessions. Requires a GHC Bionic Life cloud account (ghclife.cn); chat platforms need a separately installed organ adapter such as the QQ adapter.",
+        "zh": "把 DeepSeek Harness 接入 GHC Bionic Life（鱼上云）云端人生服务：云端养着有记忆、羁绊、编年史和房间会话的鱼。需要 GHC Bionic Life 云端账号（ghclife.cn）；接入聊天平台需另装对应器官（如 QQ 适配器）。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2Ij4KICA8cGF0aCBkPSJNMTAuMiAxNUw2LjIgMTIuOEM1LjYgMTIuNSA0LjkgMTIuOSA1IDEzLjZMNS43IDE4TDUgMjIuNEM0LjkgMjMuMSA1LjYgMjMuNSA2LjIgMjMuMkwxMC4yIDIxQzkuMyAxOS4yIDkuMyAxNi44IDEwLjIgMTVaIiBmaWxsPSIjMUY2RTdBIi8+CiAgPHBhdGggZD0iTTE2IDExLjhDMjAuNCAxMS44IDI0LjQgMTQuMiAyNS44IDE4QzI0LjQgMjEuOCAyMC40IDI0LjIgMTYgMjQuMkMxMi4yIDI0LjIgOS4zIDIxLjQgOC40IDE4QzkuMyAxNC42IDEyLjIgMTEuOCAxNiAxMS44WiIgZmlsbD0iIzJGOEY5RCIvPgogIDxjaXJjbGUgY3g9IjIwLjMiIGN5PSIxNS44IiByPSIxLjUiIGZpbGw9IiNGNUZCRkMiLz4KICA8Y2lyY2xlIGN4PSIyMC44IiBjeT0iMTUuOCIgcj0iMC43NSIgZmlsbD0iIzEyM0E0MCIvPgogIDxjaXJjbGUgY3g9IjI4LjIiIGN5PSIxMC42IiByPSIxLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhGRDNEOCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8Y2lyY2xlIGN4PSIzMC44IiBjeT0iNy40IiByPSIxIiBmaWxsPSIjOEZEM0Q4Ii8+Cjwvc3ZnPgo=",
+      "author": "Guan",
+      "homepage": "https://www.ghclife.cn",
+      "repository": {
+        "url": "https://github.com/ojingjing10032/ghc-modules-bioniclife"
+      },
+      "metadata": {
+        "category": "companion",
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "ai-companion",
+          "life",
+          "memory",
+          "bionic"
+        ]
+      },
+      "versions": [
+        {
+          "version": "4.18.23",
+          "publishTimestamp": 1798540468,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ojingjing10032/ghc-modules-bioniclife.git",
+            "commit": "2437ec2c9fdafe2e3d12cc70762f848d44dc6ec7"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}
