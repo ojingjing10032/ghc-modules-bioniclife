@@ -59,7 +59,7 @@
     "fish": "【当前鱼】{fish}（本会话只属于这条鱼；调用人生数据/图库工具时 fish_id 传这个）\n",
     "dataRoot": "【人生数据根】本地同步副本目录：{path}（读写 AGENTS.md / rules/ / bonds/ / memory/ / appearance/ / skills/ 都以这里为根）\n",
     "workDir": "【工作目录】临时脚本、图片和产物放这里：{path}（规则里说的 work/ 就是指这里；数据根只存人生数据：编年史/记忆/关系/媒体）\n",
-    "album": "【相册】本地相册文件夹（递归子目录，文件即相册；仅本机已部署图库引擎 7301 时才可用 media_search 找图 / media_index 重载索引，未部署就忽略、不影响发图）：{path}\n",
+    "album": "【相册】本地相册文件夹（递归子目录，文件即相册；图库引擎框架随插件内置（本机 7301，默认不含模型；模型就绪时按需懒加载），可用 media_search 找图 / media_index 重载索引 / media_save 存图；未就绪时忽略、不影响发图）：{path}\n",
     "chronicleMedia": "【编年史附件】入站/发出去的聊天附件都在这里：{path}（文件直接平铺在根目录下，按内容哈希命名；自动读取里的 [图/语音/文件/视频] 会带出本地路径，需要时也可用 chronicle_media 工具换路径）\n"
   },
   "organizer": {

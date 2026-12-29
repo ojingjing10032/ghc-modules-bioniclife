@@ -15,7 +15,7 @@
 
 ## 定位与职责边界
 
-鱼的“身体 / 桥接”插件：**只做接口与接线，不背服务实现**。云端人生运行时（`GhcBionicServer-QT/`）与可选图库后端（本机 7301，重资源，不随插件内置）都**自启动、不依赖插件**；插件只按配置地址连接。客户交付只包含本插件的 DSH npm 包，其它器官/组件独立安装。
+鱼的“身体 / 桥接”插件：**只做接口与接线，不背云端服务实现**。云端人生运行时（`GhcBionicServer-QT/`）独立部署、不随插件分发；图库检索由插件内置的纯 Python 引擎框架（本机 7301；默认不含模型，模型需单独放置）提供。客户交付只包含本插件的 DSH npm 包，其它器官/云端独立安装。
 
 ### 本插件负责
 - 云端接入运行时：登录与凭据管理；登录后账号下全部鱼同时接入（每条鱼独立身体通道 WS、独立 Git 同步、独立 workspace/标题）；设置页只切换当前查看/编辑配置的鱼，不切换运行状态
@@ -24,13 +24,13 @@
 - 房间会话桥：本机 `6197` 控制面，携带 `fishId` 驱动对应鱼的 DSH 房间会话，并支持分身、剪枝、重建/压缩房间会话等
 - 自动读取与上下文：pre-step 未读合并视图注入（auto-read，按通知 marker 里的 `fish_id` 路由）、`@` 规则文件导入（内嵌 context-imports）
 - 本机维护（按鱼隔离，归公共核心服务）：内置规则种子、记忆整理调度（默认 `daily_0400`）、编年史附件清理、发送前拦截/审核保护
-- 工具协议面：`ghc_life`（人生数据，28 工具）与可选 `ghc_media`（图库代理，7 工具）；多鱼接入时工具带 `fish_id`
+- 工具协议面：`ghc_life`（人生数据，28 工具）与 `ghc_media`（图库代理，7 工具，引擎框架随插件内置、默认不含模型）；多鱼接入时工具带 `fish_id`
 - 统一管理页数据接口：同源 `/api/ghc-life-admin` 与设置界面（鱼级视图/动作带 `fish`/`fishId`）
 
 ### 不负责 / 不内置
-- 不内置、不托管云端服务或 `7301` 等外部服务；本机公共核心服务只负责本地网关/同步/管理/UI，云端与图库后端按配置地址连接
+- 不内置、不托管云端服务；本机公共核心服务只负责本地网关/同步/管理/UI。图库检索引擎框架随插件内置（`media/ghc_media` 纯 Python 子进程，本机 7301），但**默认不含模型**：INT8 模型文件（约 230MB）作为独立模型资产需单独放数据目录 `~/.dsh/ghc-modules-bioniclife/models/media-search-int8/`（`model_config.json`、`text_int8.onnx`、`visual_int8.onnx`、`vocab.txt`；不随 npm 包/git 仓库分发；缺失时引擎不拉起、工具仍常驻，调用返回 `MEDIA_ENGINE_NOT_DEPLOYED`）
 - 不内置、不绑定任何平台器官：没有平台收发逻辑、没有发送工具/MCP、不读器官配置、不登记器官白名单
-- 语音、图库后端（本机 7301）、对话/任务级定时调度等属于独立组件或宿主能力；本插件自带的调度仅用于自身维护任务（如记忆整理）
+- 语音、对话/任务级定时调度等属于独立组件或宿主能力；本插件自带的调度仅用于自身维护任务（如记忆整理）
 - DSH 以外的宿主适配不随 DSH npm 包发布
 - 工具以当前宿主/已安装组件实际提供的为准；不存在的工具直接跳过，不要假设或编造
 
@@ -67,7 +67,7 @@
 
 - 插件内三个 stdio 服务由 `mcp/launcher.js` 拉起：
   - `ghc_life`（`life-data/`，28 工具）：包装 `core/tools.py` 的公共工具注册表，按 `fish_id` 经本机 `7300` 路由到该鱼；单鱼可省略
-  - `ghc_media`（`life-media/`，7 工具，可选）：按 `fish_id` 读该鱼相册配置并转发可选图库后端 `7301`；未部署时 `tools/list` 为空，直接忽略
+  - `ghc_media`（`life-media/`，7 工具恒常暴露）：按 `fish_id` 读该鱼相册配置并转发本机 7301 纯 Python 图库引擎（模型懒加载、闲置卸载）；调用工具时才懒探活/懒拉起引擎，模型缺失返回不可用提示（不增删工具，避免打掉提示词缓存）
   - `ghc_antiba`（`antiba/`，1 工具）：调公共核心 `/api/core/antiba/check` 做发送前口癖/八股自检（规则在 `config/antiba.json`，引擎在 `core/antiba.py`）；skill `life-antiba` 指导调用
 - MCP 是协议翻译/转发层，不是业务实现；**不含任何对外发送工具**；发送由当前宿主已安装器官提供的工具负责
 - 多鱼同时接入时：bridge 每轮通知前缀注入 `【当前鱼】<fishUuid>`，所有鱼相关工具带 `fish_id` 参数；MCP 进程本身不按鱼隔离
@@ -107,14 +107,15 @@
 ## 宿主边界与打包
 
 - 共享核心/资产：`core/`、`mcp/`、`skills/`、`USAGE.md`；宿主专属代码只进 `adapters/<host>/`
-- DSH：模块根 `npm pack --pack-destination ../../Release`；包内含 `adapters/dsh`、`adapters/antigravity`、`core/`（Python 服务 + Node 胶水 JS + texts/规则/UI）、`mcp`、`skills`、`locale/`、`docs/`、`USAGE.md`、`LICENSE`、`icon.svg`、`icon.png`、`cordis.patch.yml`（npm 自动带上 `README.md`、`package.json`）
+- DSH：模块根 `npm pack --pack-destination ../../Release`；包内含 `adapters/dsh`、`adapters/antigravity`、`core/`（Python 服务 + Node 胶水 JS + texts/规则/UI）、`media/`（纯 Python 图库引擎）、`mcp`、`skills`、`locale/`、`docs/`、`USAGE.md`、`LICENSE`、`icon.svg`、`icon.png`、`cordis.patch.yml`（npm 自动带上 `README.md`、`package.json`）
 - 各宿主共享同一份 `core/`（含 `core/index.html`）与 `/api/ghc-life-admin`；适配层只保留宿主会话/事件/工具胶水
 - 新增宿主（如 Qoder / Claude / Codex 等）：直接复用 `mcp/`、`skills/` 与 `core/`；Node 宿主复用 `core/core-service.js` + `core/core-api.js` + `core/room-bridge.js`，Python 宿主复用 `core/core_service.py` + `core/core_api.py` + `core/tools.py`，适配层只按宿主提供事件归一化、会话桥/hooks；不复制核心逻辑
 
 ## 服务定位与运行数据
 
 - 云端服务**自启动**：云端由总控 systemd 托管；本机公共核心服务由宿主适配按需拉起，承载 7300 反代、Git 同步、管理 API/UI、维护调度
-- 插件只认配置里的地址：云端一体服务（经本机核心 7300 反代）/ 可选图库后端（本机 7301，不随插件内置；未部署时 `ghc_media` 不暴露工具，直接忽略，不影响人生/发图/编年史附件；其他 agent 宿主同理）
+- 插件只认配置里的地址：云端一体服务（经本机核心 7300 反代）/ 插件内置的图库引擎框架（本机 7301，默认不含模型；模型就绪时由 `core-service.js` 的 `ensureMedia` 拉起进程并按需懒加载；工具列表恒常存在，引擎不可用/模型缺失时调用返回不可用提示，不影响人生/发图/编年史附件；其他 agent 宿主同理）
+- 图库引擎模型资产：默认放 `~/.dsh/ghc-modules-bioniclife/models/media-search-int8/`（`GHC_MEDIA_MODEL_DIR` 可覆盖），标签向量缓存放 `state/media-cache/`（`GHC_MEDIA_CACHE_DIR` 可覆盖）；相册索引在相册目录 `.ghc-index/media.db`（随目录迁移）
 - 身体级配置（`%USERPROFILE%\.dsh\ghc-modules-bioniclife\config\`）：`console.json` 唯一保存登录凭据、`fishes[]` 全部接入鱼、仅 UI 使用的 `selectedFishUuid`；`plugin.json` 身体身份；`model-center.json` 身体模型能力；旧 `persons.json` 只作为一次性迁移归档在 `state/legacy-config/`
 - 每条鱼目录 `data/<fishUuid>/` 是会话 cwd 和唯一数据根：同步人生数据 `AGENTS.md`、`rules/`、`bonds/`、`memory/`、`skills/`、`appearance/`；本机独有（Git 忽略）`config/`（`work.json`/`gallery.json`/`chronicle-media.json`/`antiba.json`/`appearance.json`/`memory-organizer.json`）、`work/`、`media/`、`chronicle-media/`、`state/`（含 `dsh-bridge/subscriptions.json` 与 `memory-organizer.json`）
 
@@ -131,7 +132,7 @@
 - `ghc-bionic-life`：插件宿主入口（确保公共核心服务运行、挂 DSH 宿主 bridge/auto-read/context-imports/审核与设置页接口；配置集中在 `ghc-bionic-life.config`）
 - `bionic-skill-files`：`@deepseek-ai/dsh-skill-filesystem`，把本包 `skills/` 挂成技能目录
 - `bionic-data-mcp`：`@deepseek-ai/dsh-mcp-client`（serverName=`ghc_life`，stdio，`mcp/launcher.js life-data`）
-- `bionic-media-mcp`：`@deepseek-ai/dsh-mcp-client`（serverName=`ghc_media`，stdio，`mcp/launcher.js life-media`，可选后端）
+- `bionic-media-mcp`：`@deepseek-ai/dsh-mcp-client`（serverName=`ghc_media`，stdio，`mcp/launcher.js life-media`，后端由插件 `ensureMedia` 拉起）
 - `bionic-antiba-mcp`：`@deepseek-ai/dsh-mcp-client`（serverName=`ghc_antiba`，stdio，`mcp/launcher.js antiba`，本机口癖自检）
 
 安装后 DSH 启动即挂 MCP；MCP 服务未起时对应工具不可用（`failOnStartupError:false`，不影响宿主）。

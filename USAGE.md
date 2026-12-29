@@ -36,7 +36,7 @@
   - **DSH 宿主（DeepSeek Harness）**：鱼的大脑会话在这里运行，也是模型的运行处（模型由你在 DSH 里配）。
   - **人生插件 `ghc-modules-bioniclife`**（本说明的主角）：把本机接到云端——登录云端、用 Git 自动双向同步人生数据、提供本机反代和房间会话桥接。
   - **器官（可选）**：任何负责"对外收发"的独立插件（别的聊天平台、别的服务都可以），按需自行另装。本插件不绑定任何具体器官。
-  - **不随本插件内置的独立组件**：平台器官、对外发送工具、语音、图库后端、定时调度等都不随本插件自带；需要时由宿主或另行安装的独立组件提供。实际可用工具以当前宿主/已安装组件为准，工具列表里没有的就直接跳过，不要假设或编造。可选图库后端（本机 7301）仅在使用方另行部署后才会暴露 `media_*` 工具。
+  - **不随本插件内置的独立组件**：平台器官、对外发送工具、语音、定时调度等都不随本插件自带；需要时由宿主或另行安装的独立组件提供。图库检索引擎框架随插件内置（纯 Python，本机 7301，默认不含模型；模型就绪时按需懒加载，`media_*` 7 个工具恒常存在）；引擎异常/模型缺失时调用返回 `MEDIA_ENGINE_NOT_DEPLOYED`。实际可用工具以当前宿主/已安装组件为准，工具列表里没有的就直接跳过，不要假设或编造。
 
 流程总览（本机 + 云端协作）：
 
@@ -329,15 +329,15 @@ dsh plugin --profile desktop install
 
 ### 9.6 相册
 
-作用：本地相册文件夹路径，以及**可选**本机图库引擎（7301）状态。
+作用：本地相册文件夹路径，以及图库引擎（7301）状态。
 
-- 状态：`图库引擎 7301 在线` / `图库引擎未部署（可选）`。图库引擎 7301 是独立可选外部组件（完整模型/索引需数 GB 内存），不随本插件内置；未部署时「打开相册管理」按钮不可用，其余功能不受影响。
+- 状态：`图库引擎 7301 在线` / `图库引擎未就绪`（引擎框架随插件内置，默认不含模型；未放模型或引擎异常时未就绪）。
 - 输入框填相册目录绝对路径 →「保存路径」；留空恢复默认（默认 = 当前配置鱼数据根下的 `media`）。
-- 「打开相册管理」：仅在 7301 图库引擎已部署且在线时可用，打开本机图库页面（可重载索引、语义搜图）。
 - 规则：
   - 相册就是"一个本地文件夹（含递归子目录）"——放进目录的图就是相册内容。
-  - **图库引擎 7301 是可选组件**：未部署时鱼看不到 `media_*` 工具（或调用返回 `MEDIA_ENGINE_NOT_DEPLOYED`），直接跳过找图/索引，不重试、不用提醒主人安装或启动；发图用已知本地路径，编年史附件/人生数据不受影响。
-  - 已部署时：索引保存在相册目录内的 `.ghc-index` 文件夹里，**随目录一起迁移**；鱼可用 MCP 工具 `media_search` / `media_index` 等查图/重建索引。
+  - **图库引擎框架随插件内置（默认不含模型）**：模型就绪时 `ensureMedia` 随插件拉起本机纯 Python 图库引擎，模型按需懒加载、闲置 5 分钟卸载；`media_*` 7 个工具恒常存在（不随引擎状态增删，避免提示词前缀变化降缓存命中），模型就绪时调用才懒探活/拉起引擎；模型缺失或引擎异常时返回 `MEDIA_ENGINE_NOT_DEPLOYED`，直接跳过找图/索引，不重试、不用提醒主人安装或启动；发图用已知本地路径，编年史附件/人生数据不受影响。
+  - 索引保存在相册目录内的 `.ghc-index` 文件夹里，**随目录一起迁移**；鱼可用 MCP 工具 `media_search` / `media_index` 等查图/重建索引。
+  - 模型资产单独放 `~/.dsh/ghc-modules-bioniclife/models/media-search-int8/`（不随插件包分发），缺失时工具仍常驻、调用返回不可用提示。
 
 ### 9.7 编年史附件
 
@@ -433,11 +433,11 @@ dsh plugin --profile desktop install
   {"at":"2026-12-18T12:00:00.000","event_type":"聊天消息","origin_organ":"my-organ","origin_platform":"myplatform","organ_key":"msg-123","room_id":"123","room_kind":"群聊","room_name":"测试群","actor_id":"person:myplatform:42","actor_kind":"某人","actor_name":"某人","target_id":"person:myplatform:self","target_kind":"[self] 我自己","text":"你好"}
   ```
   必填：`event_type`、`origin_organ`、`origin_platform`、`organ_key`、`room_id`、`actor_id`；`room_id` / `room_kind` / `actor_kind` / `target_kind` 原样由器官给出。多鱼未指定目标鱼时返回 `FISH_REQUIRED`，鱼未接入返回 `FISH_NOT_ATTACHED`。
-- **不随本插件自带的东西**：对外发送工具、语音、图库后端、定时调度等都属于独立组件，不在本插件内；当前宿主没有的工具就跳过，不要假设或编造。
+- **不随本插件自带的东西**：对外发送工具、语音、定时调度等都属于独立组件，不在本插件内；当前宿主没有的工具就跳过，不要假设或编造。
 - **插件自带 MCP 工具集**：
   - `ghc_life`：人生数据（读世界/时间线/羁绊/记忆/房间、`memory_search` 全文搜卡片记忆、健康检查等），随装即用。
   - `ghc_antiba`：发送前口癖/八股自检（`antiba_check`，调公共核心口癖引擎），1 个工具。
-  - `ghc_media`（可选）：相册图库（检索/以图搜图/存图/索引）。仅另行部署的图库后端（本机 7301，不随本插件内置）已部署时暴露 7 个工具；未部署时 `tools/list` 为空、不报错，直接忽略即可，不影响其他功能。
+  - `ghc_media`（引擎框架随插件内置，默认不含模型）：相册图库（检索/以图搜图/存图/索引），后端为插件内置的 7301 纯 Python 图库引擎框架（模型需单独放置、就绪时懒加载）；工具列表恒定 7 个，模型就绪时调用才懒探活/拉起引擎，模型缺失返回不可用提示，不报错、不影响其他功能。
 - 结论：**只要一个器官能做到「把外部消息写成事件发给 127.0.0.1:7300」+「提供自己的发送工具」，它就能接入**；房间、记忆、羁绊、档位等规则全部由云端人生服务和 DSH 会话统一处理，不随器官改变。
 
 ---
@@ -553,12 +553,12 @@ dsh plugin --profile desktop install
 - 身体级 view/action 不带鱼；鱼级 view（`rooms` / `work` / `album` / `chronicle-media` / `antiba` / `memory-organizer`）带 query `fish=<鱼编号>`，鱼级 action（`set-room-model` / `local-room-open` / `memory-organize-run` / `save-*` / `open-*` / `clear-work`）带 body `fishId`；缺省用 `selectedFishUuid`（仅 UI 选中项，不是活跃鱼）。
 
 - `GET /api/ghc-life-admin?view=cloud-status`：云端接入状态（账号、服务器地址、鱼列表、通道、反代、Git 同步状态；只读，不会触发云端刷新）
-- `GET` 其它 `view`：`model`（模型档位表）· `rooms`（房间与档位）· `catalog`（DSH 模型目录）· `presets`（会话预设目录，DSH 宿主能力由适配层提供）· `work`（工作区）· `album`（相册与可选图库引擎状态）· `chronicle-media`（编年史附件）· `antiba`（发送拦截规则）· `memory-organizer`（记忆整理档位）
+- `GET` 其它 `view`：`model`（模型档位表）· `rooms`（房间与档位）· `catalog`（DSH 模型目录）· `presets`（会话预设目录，DSH 宿主能力由适配层提供）· `work`（工作区）· `album`（相册与图库引擎状态）· `chronicle-media`（编年史附件）· `antiba`（发送拦截规则）· `memory-organizer`（记忆整理档位）
 - `POST /api/ghc-life-admin`（body 带 `action`）：
   - `cloud-login`（`{baseUrl, username, password}`，登录后账号下所有鱼同时接入）/ `cloud-logout` / `cloud-select`（`{uuid}`，只切换设置页当前查看/编辑配置的鱼，不切换运行状态）/ `cloud-refresh`（重新拉取云端鱼列表并同步运行态）
   - `save-model` / `set-room-model` / `save-room-preset` / `save-antiba`
   - `save-work` / `open-work` / `clear-work`
-  - `save-album` / `open-album`
+  - `save-album`
   - `save-chronicle-media` / `open-chronicle-media`
 
 ### 13.6 插件读写的人生存取点（经 7300 反代）

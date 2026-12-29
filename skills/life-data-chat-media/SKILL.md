@@ -4,7 +4,7 @@ description: "聊天媒体：收到的图怎么看、发图从相册找图、发
 ---
 # life-data-chat-media
 
-聊天媒体领域 skill：收到的图怎么看，以及从**相册**里选图、决定发给谁、什么场合能发。相册是本地文件夹；图库引擎 7301 是独立可选外部组件（不随本插件内置）——已部署才可用 `media_search` / `media_similar` 找图，未部署就直接用已知本地路径发图，**不必找图、不要提醒主人安装/启动引擎**。
+聊天媒体领域 skill：收到的图怎么看，以及从**相册**里选图、决定发给谁、什么场合能发。相册是本地文件夹；图库引擎框架随插件内置（本机 7301，纯 Python，默认不含模型；模型就绪时可用 `media_search` / `media_similar` 找图）；调用返回不可用提示（`MEDIA_ENGINE_NOT_DEPLOYED`）时直接用已知本地路径发图，不重试、不要提醒主人安装/启动引擎。
 
 ## 看收到的图
 
@@ -20,15 +20,15 @@ description: "聊天媒体：收到的图怎么看、发图从相册找图、发
 ```text
 <albumDir>/           # 路径可配（默认 data/<当前鱼>/media，配置在 data/<当前鱼>/config/gallery.json）
 ├─ <任意子文件夹>/    # 分类靠文件夹，递归扫描；扔进来就出现
-├─ .ghc-index/        # （可选）已另行部署可选图库后端时的检索索引（隐藏，随相册迁移）
+├─ .ghc-index/        # 检索索引（隐藏，随相册迁移）
 ```
 
-已另行部署可选图库后端（7301）时，找图用 `media_search` / `media_similar`（见 life-data-media-search），拿到的 `path` 前拼 `media_stats` 的 `albumDir` 就是绝对路径；未部署时 `media_*` 不可用，直接用已知本地绝对路径发图，不影响发送。
+找图用 `media_search` / `media_similar`（见 life-data-media-search），拿到的 `path` 前拼 `media_stats` 的 `albumDir` 就是绝对路径；工具返回 `MEDIA_ENGINE_NOT_DEPLOYED`（引擎/模型未就绪）时直接用已知本地绝对路径发图，不重试、不影响发送。
 
 ## 什么时候用
 
 - 群里/私聊要发表情包、图片、梗图。
-- 主人发的图想存起来：可选图库后端已部署时用 `media_save`（见 life-data-media-search）——不手动拷文件，内容已在库时不重复保存；未部署时不要调用 `media_save`，用已有本地文件即可。
+- 主人发的图想存起来：用 `media_save`（见 life-data-media-search）——不手动拷文件，内容已在库时不重复保存；引擎不可用/返回 `MEDIA_ENGINE_NOT_DEPLOYED` 时不要调用，用已有本地文件即可。
 - 需要给图分类：建/调整子文件夹，不需要任何登记。
 
 ## 发送规则

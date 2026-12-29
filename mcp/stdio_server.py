@@ -6,7 +6,7 @@ import sys
 from typing import Any
 
 
-def run_stdio(registry, server_info: dict, *, protocol_version: str = "2025-06-18", tools_available=None, unavailable=None) -> None:
+def run_stdio(registry, server_info: dict, *, protocol_version: str = "2025-06-18", tools_available=None, unavailable=None, before_call=None) -> None:
     def send(message: dict[str, Any]) -> None:
         sys.stdout.write(json.dumps(message, ensure_ascii=False) + "\n")
         sys.stdout.flush()
@@ -23,6 +23,16 @@ def run_stdio(registry, server_info: dict, *, protocol_version: str = "2025-06-1
         return True
 
     def handle_tools_call(request_id: Any, params: dict[str, Any]) -> None:
+        if callable(before_call):
+            ready = False
+            try:
+                ready = bool(before_call())
+            except Exception:
+                ready = False
+            if not ready and unavailable is not None:
+                payload = unavailable() if callable(unavailable) else unavailable
+                send_result(request_id, {"content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}]})
+                return
         if unavailable is not None and not is_available():
             payload = unavailable() if callable(unavailable) else unavailable
             send_result(request_id, {"content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}]})

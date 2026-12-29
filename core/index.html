@@ -542,10 +542,10 @@ display:flex;flex-direction:column;gap:14px;width:100%;max-width:none;margin:0;p
       '<div class="ghcb-work"><input type="text" data-input="work-path" value="' + esc(state.workPath) + '" placeholder="绝对路径；留空恢复默认（当前鱼数据根/work）">' +
       '<button class="ghcb-primary" data-action="save-work">保存路径</button><button data-action="open-work">打开文件夹</button><button class="ghcb-danger" data-action="clear-work">' + (state.clearArmed ? '确认清空？' : '清空') + '</button></div>' +
       '<div class="ghcb-hint">工作区是草稿区（临时脚本/产物），属于当前鱼的本机配置，不随人生存档迁移；清空只删内容保留目录。默认：' + esc(work.defaultDir || '当前鱼数据根/work') + '</div></section>';
-    const albumHtml = '<section class="ghcb-card"><div class="ghcb-card-h"><h3>相册</h3><span>' + (engineOk ? '图库引擎 7301 在线' : '图库引擎未部署（可选）') + '</span></div>' +
+    const albumHtml = '<section class="ghcb-card"><div class="ghcb-card-h"><h3>相册</h3><span>' + (engineOk ? '图库引擎 7301 在线' : '图库引擎未就绪') + '</span></div>' +
       '<div class="ghcb-work"><input type="text" data-input="album-path" value="' + esc(state.albumPath) + '" placeholder="绝对路径；留空恢复默认（当前鱼数据根/media）">' +
-      '<button class="ghcb-primary" data-action="save-album">保存路径</button><button data-action="open-album"' + (engineOk ? '' : ' disabled') + '>' + (engineOk ? '打开相册管理' : '未部署图库引擎') + '</button></div>' +
-      '<div class="ghcb-hint">相册是当前鱼的本机文件夹。图库引擎 7301 是独立可选外部组件（不随本插件内置）：已部署时可用语义搜图/以图搜图/索引管理页；未部署时不影响发图、人生数据和编年史附件，直接忽略即可。默认：' + esc(album.defaultDir || '当前鱼数据根/media') + '</div></section>';
+      '<button class="ghcb-primary" data-action="save-album">保存路径</button></div>' +
+      '<div class="ghcb-hint">相册是当前鱼的本机文件夹。图库引擎框架随插件内置（本机 7301，纯 Python，默认不含模型；模型就绪时按需懒加载）：可用语义搜图/以图搜图；未放模型/未就绪时不影响发图、人生数据和编年史附件。默认：' + esc(album.defaultDir || '当前鱼数据根/media') + '</div></section>';
     const mediaHtml = '<section class="ghcb-card"><div class="ghcb-card-h"><h3>编年史附件</h3><span>' + (media.exists ? ('当前占用 ' + formatBytes(media.sizeBytes) + ' · ' + (media.fileCount || 0) + ' 个文件') : '目录不存在') + '</span></div>' +
       '<div class="ghcb-work"><input type="text" data-input="media-path" value="' + esc(state.mediaPath) + '" placeholder="绝对路径；留空恢复默认（当前鱼数据根/chronicle-media）">' +
       '<button class="ghcb-primary" data-action="save-chronicle-media">保存设置</button><button data-action="open-chronicle-media">打开文件夹</button></div>' +
@@ -944,11 +944,6 @@ display:flex;flex-direction:column;gap:14px;width:100%;max-width:none;margin:0;p
       state.busy = '';
     }
   }
-  async function openAlbum() {
-    const fishId = currentFishUuid();
-    if (!fishId) return;
-    try { await apiPost({ action: 'open-album', fishId }); } catch (error) { toast('打开失败：' + errText(error), true); }
-  }
   async function saveChronicleMedia() {
     if (state.busy) return;
     const fishId = currentFishUuid();
@@ -1050,7 +1045,6 @@ display:flex;flex-direction:column;gap:14px;width:100%;max-width:none;margin:0;p
       return;
     }
     if (action === 'save-album') { void saveAlbum(); return; }
-    if (action === 'open-album') { void openAlbum(); return; }
     if (action === 'save-chronicle-media') { void saveChronicleMedia(); return; }
     if (action === 'open-chronicle-media') { void openChronicleMedia(); return; }
     if (action === 'toggle-auto-cleanup') { state.autoCleanup = !state.autoCleanup; render(); return; }

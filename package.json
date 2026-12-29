@@ -1,6 +1,6 @@
 {
   "name": "ghc-modules-bioniclife",
-  "version": "4.18.23",
+  "version": "4.18.26",
   "description": "GHC Bionic Life: connect DeepSeek Harness to a cloud-hosted fish life service with memory, bonds, chronicle and room sessions",
   "type": "module",
   "main": "adapters/dsh/index.js",
@@ -50,6 +50,7 @@
     "core/texts.json",
     "core/index.html",
     "core/GhcPlatformRules.md",
+    "media",
     "mcp",
     "skills",
     "locale/*.json",

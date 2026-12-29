@@ -8,7 +8,6 @@ import sys
 import time
 import webbrowser
 from pathlib import Path
-from urllib.parse import quote
 
 from .chronicle_media import (
     chronicle_media_dir_of,
@@ -193,15 +192,6 @@ class PathsAdmin:
         album_dir = fish_album_dir_of(self.config_dir, self.data_root)
         os.makedirs(album_dir, exist_ok=True)
         return {"ok": True, "albumDir": album_dir}
-
-    def open_album(self) -> dict:
-        engine = self._engine_health()
-        if not engine.get("ok"):
-            raise ValueError("图库引擎未部署（可选，不影响其他功能）")
-        album_dir = fish_album_dir_of(self.config_dir, self.data_root)
-        url = self.media_base + "/?dir=" + quote(album_dir)
-        _open_local(url, via_url=True)
-        return {"ok": True, "url": url, "albumDir": album_dir}
 
     def chronicle_media_view(self) -> dict:
         media_dir = chronicle_media_dir_of(self.config_dir, self.data_root)

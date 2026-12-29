@@ -225,7 +225,6 @@ def make_admin_handler(runtime):
             "open-work": lambda admin: admin.open_work(),
             "clear-work": lambda admin: admin.clear_work(),
             "save-album": lambda admin: admin.save_album(body.get("path")),
-            "open-album": lambda admin: admin.open_album(),
             "save-chronicle-media": lambda admin: admin.save_chronicle_media(body.get("path"), body.get("cleanup")),
             "open-chronicle-media": lambda admin: admin.open_chronicle_media(),
         }

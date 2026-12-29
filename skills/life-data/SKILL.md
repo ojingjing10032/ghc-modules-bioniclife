@@ -52,7 +52,7 @@ GhcBionicPerson_v<版本>.exe --config <插件配置目录>/bionic-life.json
 
 ## 接口（HTTP；MCP 工具已接线）
 
-MCP 工具（`world_read` / `life_today` / `bonds_*` / `people_*` / `person_files` / `person_rule` 等）已由插件接线，工具优先；工具没覆盖或失败时，再用 run_code / HTTP 调。`media_*` 属于可选图库能力（本机 7301，可选外部组件，不随本插件内置）：未部署时工具不出现/不可用，直接忽略即可，不影响人生数据；本插件的 `ghc_life` 不包含媒体工具。注意：文件域的读工具（bonds/people/person）直接读本地目录，不经网络。
+MCP 工具（`world_read` / `life_today` / `bonds_*` / `people_*` / `person_files` / `person_rule` 等）已由插件接线，工具优先；工具没覆盖或失败时，再用 run_code / HTTP 调。`media_*` 由插件内置的图库引擎框架提供（本机 7301 纯 Python，默认不含模型；模型就绪时可用，工具恒常 7 个，调用时才懒探活/拉起，未就绪返回 `MEDIA_ENGINE_NOT_DEPLOYED`）：就绪时直接可用，不可用时跳过即可，不影响人生数据；本插件的 `ghc_life` 不包含媒体工具。注意：文件域的读工具（bonds/people/person）直接读本地目录，不经网络。
 
 - `GET /health`
 - `POST /v1/events`（生产者入站事件；平铺 WorldEvent 字段，target 三列由器官填好；无事件 id、无身体列，服务端只补 seq）

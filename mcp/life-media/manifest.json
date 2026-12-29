@@ -7,9 +7,9 @@
   "transport": "stdio",
   "backend": "http://127.0.0.1:7301",
   "tools": 7,
-  "optional": true,
+  "optional": false,
   "env": {
     "GHC_MEDIA_URL": "http://127.0.0.1:7301"
   },
-  "notes": "可选图库面：相册语义检索/以图搜图/状态/索引与进度；按 fish_id 读该鱼 data/<fishUuid>/config/gallery.json，默认 data/<fishUuid>/media。依赖本机 7301 图库引擎（重资源，不随插件内置）。未部署时 tools/list 返回空、tools/call 返回 MEDIA_ENGINE_NOT_DEPLOYED，不影响其他功能。"
+  "notes": "插件内置图库引擎框架（默认不含模型）：相册语义检索/以图搜图/状态/索引与进度；按 fish_id 读该鱼 data/<fishUuid>/config/gallery.json，默认 data/<fishUuid>/media。工具列表恒定 7 个（不随引擎状态增删，避免提示词前缀变化降缓存命中）；模型就绪时调用工具才懒探活/懒拉起本机 7301 纯 Python 图库引擎（模型懒加载、闲置卸载）；模型缺失或引擎不可用时返回 MEDIA_ENGINE_NOT_DEPLOYED，不影响其他功能。"
 }

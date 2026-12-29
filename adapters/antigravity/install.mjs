@@ -179,7 +179,7 @@ async function main() {
 
 - **公共核心服务** (\`core/\`，含 \`core/core-service.js\` 拉起器): 云端接入、身体通道、7300 多鱼反代、每鱼 Git 同步、未读/自动回想渲染、管理 API 与统一 HTML UI
 - **宿主胶水** (\`adapters/antigravity/\`): Sidecar 会话桥、hooks、CLI 薄客户端
-- **通用 MCP** (\`mcp/\`): \`ghc_life\`（人生数据 29 工具）、\`ghc_media\`（7 个可选图库工具）、\`ghc_antiba\`（1 个发送前口癖自检工具）
+- **通用 MCP** (\`mcp/\`): \`ghc_life\`（人生数据 29 工具）、\`ghc_media\`（7 个图库工具，插件内置引擎框架、默认不含模型）、\`ghc_antiba\`（1 个发送前口癖自检工具）
 - **技能集** (\`skills/\`): 人生数据与房间/关系卡/编年史技能
 - **平台规则** (\`core/GhcPlatformRules.md\`): 随机注入
 

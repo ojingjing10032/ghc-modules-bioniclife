@@ -6,7 +6,7 @@ import * as contextImportsPlugin from './context-imports.js'
 import * as moderationGuard from './moderation-guard.js'
 import { makeApiHandler, API_ROUTE } from './admin-api.js'
 import { CoreApi } from '../../core/core-api.js'
-import { ensureCore } from '../../core/core-service.js'
+import { ensureCore, ensureMedia } from '../../core/core-service.js'
 import { fishContextsFromCore, findFishContext } from '../../core/room-bridge.js'
 import { instancePort, loadInstance } from '../../core/instance.mjs'
 
@@ -98,6 +98,15 @@ export async function apply(ctx, config = {}) {
   const coreUrl = core.url
   const coreApi = new CoreApi(coreUrl)
   ctx.effect(() => () => { void core.stop() })
+
+  // 图库检索引擎（纯 Python 引擎框架随插件内置，默认不含模型）：模型就绪后按需懒加载、闲置自动卸载；失败不影响其它能力
+  let media = null
+  try {
+    media = await ensureMedia({ moduleHome: pluginRoot, dshHome, port: Number(process.env.GHC_MEDIA_PORT || 7301), log })
+    ctx.effect(() => () => { if (media && media.owned) void media.stop() })
+  } catch (error) {
+    log('media engine setup failed: ' + String((error && error.message) || error))
+  }
 
   const listFishContexts = async () => fishContextsFromCore(coreApi, 'dsh-bridge')
   const resolveFish = async (fishId) => findFishContext(await listFishContexts(), fishId)
