@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import datetime
+import math
 import re
 import threading
 import time
+from collections import defaultdict
 from pathlib import Path
 
 RECALL_TEXT_DIRS = ("bonds", "memory")
@@ -10,10 +13,45 @@ RECALL_TEXT_SUFFIXES = (".md", ".txt")
 RECALL_TEXT_SCAN_TTL = 5.0
 _RECALL_TEXT_DATE_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
 _RECALL_TEXT_TRIM_RE = re.compile(r"^[\s#>*\-\u2022\u00b7]+")
+_RECALL_TOKEN_RE = re.compile(r"#[a-z0-9_]+|[a-z0-9_]{2,}|[\u4e00-\u9fff]+")
+_RECALL_QUERY_MAX_TOKENS = 20
+_BM25_K1 = 1.2
+_BM25_B = 0.5
+_BM25_MSG_TOP_K = 8
+_BM25_WAKE_WEIGHT = 1.2
+_BM25_THRESHOLD_RATIO = 0.2
+_BM25_RRF_K = 60
+_RECENCY_ALPHA = 0.15
+_RECENCY_TAU = 45.0
 
 
 def _snippet(text: str, text_limit: int) -> str:
     return text if len(text) <= text_limit else text[:text_limit] + "…"
+
+
+def _query_weights(text: str) -> dict[str, float]:
+    ranked: list[tuple[float, int, str]] = []
+    for order, match in enumerate(_RECALL_TOKEN_RE.finditer(str(text or "").lower())):
+        token = match.group(0)
+        if token.startswith("#"):
+            ranked.append((3.0, order, token))
+        elif token[0] < "\u4e00":
+            ranked.append((2.0, order, token))
+        else:
+            length = len(token)
+            if 2 <= length <= 6:
+                ranked.append((2.0, order, token))
+            for index in range(length - 1):
+                ranked.append((1.0, order, token[index:index + 2]))
+    ranked.sort(key=lambda item: (-item[0], item[1]))
+    weights: dict[str, float] = {}
+    for weight, _, token in ranked:
+        if token in weights:
+            continue
+        weights[token] = weight
+        if len(weights) >= _RECALL_QUERY_MAX_TOKENS:
+            break
+    return weights
 
 
 class RecallTextIndex:
@@ -23,6 +61,8 @@ class RecallTextIndex:
         self._paths: list[Path] = []
         self._files: dict[Path, tuple[int, int, str, list[tuple[int, str]]]] = {}
         self._lines: list[tuple[str, int, str, str, str]] = []
+        self._df_cache: dict[str, int] = {}
+        self._avg_len = 1.0
         self._list_at = 0.0
 
     def _scan(self) -> list[Path]:
@@ -88,6 +128,8 @@ class RecallTextIndex:
             for line_no, text in items:
                 lines.append((rel, line_no, date, text.lower(), text))
         self._lines = lines
+        self._df_cache = {}
+        self._avg_len = max(1.0, sum(len(line[3]) for line in lines) / len(lines)) if lines else 1.0
 
     def _frequency(self, term: str) -> int:
         return sum(1 for line in self._lines if term in line[3])
@@ -111,25 +153,83 @@ class RecallTextIndex:
                 break
         return kept
 
-    def search(self, terms: list[str], strong: list[str], limit: int, df_limit: int, text_limit: int) -> list[dict]:
+    def search_messages(self, messages: list, wake_index: int = -1, topn: int = 8, text_limit: int = 96) -> list[dict]:
+        if not isinstance(messages, list) or not messages:
+            return []
+        queries: list[tuple[int, dict[str, float]]] = []
+        for qidx, text in enumerate(messages):
+            weights = _query_weights(str(text or ""))
+            if weights:
+                queries.append((qidx, weights))
+        if not queries:
+            return []
         with self._lock:
-            strong_terms = [term for term in strong if term]
-            weak_terms = [term for term in terms if term not in strong_terms and 0 < self._frequency(term) <= df_limit]
-            scored: list[tuple[int, str, int, str, str]] = []
-            for rel, line_no, date, lower, text in self._lines:
-                score = 0
-                for term in strong_terms:
-                    if term in lower:
-                        score += 2
-                for term in weak_terms:
-                    if term in lower:
-                        score += 1
-                if score:
-                    scored.append((score, date, line_no, rel, text))
+            line_count = len(self._lines)
+            if line_count == 0:
+                return []
+            token_targets: dict[str, list[tuple[int, float]]] = {}
+            for qidx, weights in queries:
+                for token, weight in weights.items():
+                    token_targets.setdefault(token, []).append((qidx, weight))
+            missing = [token for token in token_targets if token not in self._df_cache]
+            if missing:
+                counts = {token: 0 for token in missing}
+                for _, _, _, lower, _ in self._lines:
+                    for token in missing:
+                        if token in lower:
+                            counts[token] += 1
+                self._df_cache.update(counts)
+            active: list[tuple[str, float, list[tuple[int, float]]]] = []
+            for token, targets in token_targets.items():
+                df = self._df_cache.get(token, 0)
+                if df <= 0:
+                    continue
+                idf = math.log(1 + (line_count - df + 0.5) / (df + 0.5))
+                active.append((token, idf, targets))
+            if not active:
+                return []
+            per_message: list[dict[int, float]] = [defaultdict(float) for _ in range(len(messages))]
+            k1 = _BM25_K1
+            b = _BM25_B
+            avg_len = self._avg_len
+            for line_index, (_, _, _, lower, _) in enumerate(self._lines):
+                norm = k1 * (1 - b + b * len(lower) / avg_len)
+                for token, idf, targets in active:
+                    if token not in lower:
+                        continue
+                    tf = lower.count(token)
+                    base = idf * (tf * (k1 + 1)) / (tf + norm)
+                    for qidx, weight in targets:
+                        per_message[qidx][line_index] += weight * base
+            rrf: dict[int, float] = defaultdict(float)
+            for qidx, scores in enumerate(per_message):
+                if not scores:
+                    continue
+                ranked = sorted(scores.items(), key=lambda item: (item[1], self._lines[item[0]][2], self._lines[item[0]][1]), reverse=True)
+                top_score = ranked[0][1] or 1.0
+                weight = _BM25_WAKE_WEIGHT if qidx == wake_index else 1.0
+                for rank, (line_index, score) in enumerate(ranked[:_BM25_MSG_TOP_K]):
+                    if score < top_score * _BM25_THRESHOLD_RATIO:
+                        break
+                    rrf[line_index] += weight / (_BM25_RRF_K + rank + 1)
+            if not rrf:
+                return []
+            today = datetime.date.today()
+            scored: list[tuple[float, str, int, int]] = []
+            for line_index, score in rrf.items():
+                _, line_no, date_text, _, _ = self._lines[line_index]
+                factor = 1.0
+                try:
+                    age = max(0, (today - datetime.date.fromisoformat(date_text)).days)
+                    factor = 1.0 + _RECENCY_ALPHA * math.exp(-age / _RECENCY_TAU)
+                except ValueError:
+                    factor = 1.0
+                scored.append((score * factor, date_text, line_no, line_index))
             scored.sort(key=lambda item: (item[0], item[1], item[2]), reverse=True)
             hits: list[dict] = []
-            for _, date, line_no, rel, text in scored[:limit]:
-                hits.append({"path": rel + ":" + str(line_no), "date": date[5:], "text": _snippet(text, text_limit)})
+            for _, _, _, line_index in scored[:max(1, int(topn))]:
+                rel, line_no, date_text, _, text = self._lines[line_index]
+                hits.append({"path": rel + ":" + str(line_no), "date": date_text[5:], "text": _snippet(text, text_limit)})
             return hits
 
     def query(self, terms: list[str], scope: str, limit: int, text_limit: int) -> dict:

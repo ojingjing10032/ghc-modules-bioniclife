@@ -505,19 +505,22 @@ _RECALL_STOP_PHRASES = [
     "时候", "现在", "今天", "昨天", "明天", "最近", "在吗", "在不在",
 ]
 _RECALL_STOP_RE = re.compile("|".join(re.escape(item) for item in sorted(_RECALL_STOP_PHRASES, key=len, reverse=True)))
+_RECALL_TAG_RE = re.compile(r"#[A-Za-z0-9_]+")
 _RECALL_EDGE_CHARS = "在的了吗呢啊吧呀哦我你他她它"
 _RECALL_MAX_TERMS = 6
 _RECALL_MAX_HITS = 3
 _RECALL_TOPIC_LIMIT = 8
-_RECALL_CARD_MAX_HITS = 3
+_RECALL_CARD_MAX_HITS = 10
 _RECALL_CARD_TEXT_LIMIT = 96
 _RECALL_LOCAL_DF_LIMIT = 64
 _RECALL_PROBE_MAX = 3
 
 
 def extract_recall_terms(input_text: object) -> list[str]:
-    text = re.sub(r"\[(图|语音|文件|视频)[^\]]*\]", " ", str(input_text or ""))
-    text = _RECALL_STOP_RE.sub(" ", text)
+    raw_text = re.sub(r"\[(图|语音|文件|视频)[^\]]*\]", " ", str(input_text or ""))
+    tags = _RECALL_TAG_RE.findall(raw_text)
+    raw_text = _RECALL_TAG_RE.sub(" ", raw_text)
+    text = _RECALL_STOP_RE.sub(" ", raw_text)
     text = "".join(" " if (ch.isspace() or unicodedata.category(ch)[0] in ("P", "S")) else ch for ch in text)
     terms: list[str] = []
 
@@ -526,6 +529,9 @@ def extract_recall_terms(input_text: object) -> list[str]:
         if len(term) < 2 or term in terms or len(terms) >= _RECALL_MAX_TERMS:
             return
         terms.append(term)
+
+    for tag in tags:
+        push(tag)
 
     for raw_chunk in text.split():
         chunk = raw_chunk.strip(_RECALL_EDGE_CHARS)
@@ -700,7 +706,13 @@ async def read_recall_view(client, options: dict, templates: dict) -> dict:
     room_card_path = ""
     if bond_lookup is not None and hasattr(bond_lookup, "room_card_path"):
         room_card_path = str(bond_lookup.room_card_path(current_channel, str(notice.get("room_kind") or "")) or "")
-    terms = extract_recall_terms(_recall_query_text(current_event))
+    wake_terms = extract_recall_terms(_recall_query_text(current_event))
+    room_unread = [event for event in events if _event_in_channel(event, current_channel)] if current_channel else events
+    recall_messages = [_recall_query_text(event) for event in room_unread]
+    wake_index = next((event_index for event_index, event in enumerate(room_unread) if event is current_event), -1)
+    if wake_index < 0 and current_event is not None:
+        wake_index = len(recall_messages)
+        recall_messages.append(_recall_query_text(current_event))
     current_room_id = _cell(notice.get("room_id") or (current_event or {}).get("room_id") or current_channel.split(":")[-1])
     current_actor_id = _cell(actor_id)
     index = recall_text_index(Path(options["root"]) if options.get("root") else None)
@@ -714,13 +726,13 @@ async def read_recall_view(client, options: dict, templates: dict) -> dict:
     person_data, actor_data = first_results[0], first_results[1]
 
     if index is not None:
-        probe_terms = await _quiet_await(asyncio.to_thread(index.probe_terms, terms, _RECALL_LOCAL_DF_LIMIT, _RECALL_PROBE_MAX)) or []
+        probe_terms = await _quiet_await(asyncio.to_thread(index.probe_terms, wake_terms, _RECALL_LOCAL_DF_LIMIT, _RECALL_PROBE_MAX)) or []
     else:
-        probe_terms = terms[:_RECALL_PROBE_MAX]
+        probe_terms = wake_terms[:_RECALL_PROBE_MAX]
     strong = await _strong_recall_terms(client, probe_terms, timeout_ms)
     room_task = _quiet_await(client.chronicle_search({"terms": strong, "room_id": current_room_id, "limit": _RECALL_TOPIC_LIMIT}, timeout=timeout)) if strong and current_room_id else _none_result()
     actor_task = _quiet_await(client.chronicle_search({"terms": strong, "actor_id": current_actor_id, "limit": _RECALL_TOPIC_LIMIT}, timeout=timeout)) if strong and current_actor_id else _none_result()
-    card_task = _quiet_await(asyncio.to_thread(index.search, terms, strong, _RECALL_CARD_MAX_HITS, _RECALL_LOCAL_DF_LIMIT, _RECALL_CARD_TEXT_LIMIT)) if index is not None and terms else _none_result()
+    card_task = _quiet_await(asyncio.to_thread(index.search_messages, recall_messages, wake_index, _RECALL_CARD_MAX_HITS, _RECALL_CARD_TEXT_LIMIT)) if index is not None and recall_messages else _none_result()
     room_data, actor_hit_data, card_result = await asyncio.gather(room_task, actor_task, card_task)
     card_hits = card_result if isinstance(card_result, list) else []
     topic_items: list = []
